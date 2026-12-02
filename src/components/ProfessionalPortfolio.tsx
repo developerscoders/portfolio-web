@@ -164,7 +164,7 @@ export default function ProfessionalPortfolio() {
     <motion.header className="pp-header" initial={reduceMotion ? false : { y: -36, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}>
       <a className="pp-brand" href="#home" aria-label="Pallav Burnwal home"><span>PB</span><b>PALLAV<span>.</span></b></a>
       <nav className={menuOpen ? 'pp-nav is-open' : 'pp-nav'} aria-label="Main navigation">
-        {navItems.map(([label, id]) => <a key={id} className={activeSection === id ? 'is-active' : ''} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a>)}
+        {navItems.map(([label, id]) => <motion.a key={id} whileHover={reduceMotion ? undefined : { y: -2, color: "#dbe8ff" }} transition={{ type: "spring", stiffness: 420, damping: 24 }} className={activeSection === id ? 'is-active' : ''} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</motion.a>)}
       </nav>
       <div className="pp-header-actions">
         <a className="pp-header-cta" href="#contact">Let’s talk <ArrowUpRight size={14}/></a>
@@ -248,7 +248,7 @@ export default function ProfessionalPortfolio() {
       <div className="pp-container">
         <div className="pp-work-heading"><SectionHeading index="03" eyebrow="SELECTED WORK · 2024—2026" title="Ideas made" accent="tangible." copy="A selection of products and experiments built around accessibility, developer experience, wellness and business workflows."/><a className="pp-inline-link" href="https://github.com/developerscoders" target="_blank" rel="noopener noreferrer">More on GitHub <ArrowUpRight size={14}/></a></div>
         <div className="pp-filter-bar" role="group" aria-label="Filter projects">{filters.map(filter => <button key={filter} className={projectFilter === filter ? 'is-active' : ''} onClick={() => setProjectFilter(filter)}>{filter}<span>{filter === 'All' ? projects.length : projects.filter(p => p.group === filter).length}</span></button>)}</div>
-        <div className="pp-project-grid">{visibleProjects.map(project => <ProjectCard key={project.name} project={project}/>)}</div>
+        <motion.div layout className="pp-project-grid">{visibleProjects.map(project => <ProjectCard key={project.name} project={project}/>)}</div>
       </div>
     </section>
 
