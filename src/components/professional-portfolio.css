@@ -260,5 +260,5 @@ button{color:inherit}
 @keyframes pp-photo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @keyframes pp-note-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes pp-cta-glow{0%,100%{box-shadow:0 10px 30px #4d83ff22}50%{box-shadow:0 12px 38px #4d83ff48}}
-@media(max-width:760px){.pp-nav{transform-origin:top center}.pp-nav.is-open{display:flex}.pp-nav-indicator{left:auto;width:22px;right:4px;top:50%;bottom:auto;transform:translateY(-50%)}}
+@media(max-width:760px){.pp-nav{display:flex;opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-9px);transform-origin:top center;transition:opacity .22s ease,transform .22s ease,visibility .22s}.pp-nav.is-open{display:flex;opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}.pp-nav-indicator{left:auto;width:22px;right:4px;top:50%;bottom:auto;transform:translateY(-50%)}}
 @media(prefers-reduced-motion:reduce){.pp-photo-frame,.pp-note-bottom,.pp-hero-actions .pp-button-primary{animation:none}.pp-section,.pp-timeline-item,.pp-education-card,.pp-principles article,.pp-stat-main,.pp-stat-small{will-change:auto}}
