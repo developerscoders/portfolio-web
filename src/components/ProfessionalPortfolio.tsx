@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import {
   ArrowDownRight, ArrowUpRight, Check, Code2, Cpu, ExternalLink,
   Github, Layers3, Linkedin, Mail, MapPin, Menu, Send, Sparkles, X, Zap
@@ -163,9 +163,11 @@ export default function ProfessionalPortfolio() {
     <div className="pp-scroll-progress" aria-hidden="true"><motion.span initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.2, ease: "easeOut" }} /></div>
     <motion.header className="pp-header" initial={reduceMotion ? false : { y: -36, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}>
       <a className="pp-brand" href="#home" aria-label="Pallav Burnwal home"><span>PB</span><b>PALLAV<span>.</span></b></a>
-      <nav className={menuOpen ? 'pp-nav is-open' : 'pp-nav'} aria-label="Main navigation">
-        {navItems.map(([label, id]) => <motion.a key={id} whileHover={reduceMotion ? undefined : { y: -2, color: "#dbe8ff" }} transition={{ type: "spring", stiffness: 420, damping: 24 }} className={activeSection === id ? 'is-active' : ''} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</motion.a>)}
-      </nav>
+      <AnimatePresence initial={false}>
+        <motion.nav key="portfolio-nav" className={menuOpen ? 'pp-nav is-open' : 'pp-nav'} aria-label="Main navigation" initial={false} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: reduceMotion ? 0 : 0.22 }}>
+          {navItems.map(([label, id]) => <motion.a key={id} whileHover={reduceMotion ? undefined : { y: -2, color: "#dbe8ff" }} transition={{ type: "spring", stiffness: 420, damping: 24 }} className={activeSection === id ? 'is-active' : ''} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}{activeSection === id && <motion.span className="pp-nav-indicator" layoutId="pp-nav-indicator" transition={{ type: "spring", stiffness: 480, damping: 38 }} />}</motion.a>)}
+        </motion.nav>
+      </AnimatePresence>
       <div className="pp-header-actions">
         <a className="pp-header-cta" href="#contact">Let’s talk <ArrowUpRight size={14}/></a>
         <button className="pp-menu-button" onClick={() => setMenuOpen(v => !v)} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen}>{menuOpen ? <X/> : <Menu/>}</button>
@@ -201,7 +203,7 @@ export default function ProfessionalPortfolio() {
       <div className="pp-hero-bottom pp-container"><span>SELECTED WORK & ENGINEERING JOURNEY</span><span>SCROLL DOWN <ArrowDownRight size={14}/></span></div>
     </section>
 
-    <section id="about" data-pp-section className="pp-section pp-about">
+    <motion.section id="about" data-pp-section className="pp-section pp-about" initial={reduceMotion ? false : { opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.08 }} transition={{ duration: 0.78, ease: [0.22, 1, 0.36, 1] }}>
       <div className="pp-container">
         <SectionHeading index="01" eyebrow="THE PERSON & THE PROCESS" title="Curiosity first." accent="Engineering always." copy="I enjoy the space between a promising idea and a product people can rely on."/>
         <div className="pp-about-grid">
@@ -212,47 +214,47 @@ export default function ProfessionalPortfolio() {
             <a className="pp-inline-link" href="mailto:pallavburnwal@gmail.com">More about my approach <ArrowUpRight size={14}/></a>
           </div>
           <div className="pp-stat-board pp-reveal">
-            <div className="pp-stat-main"><span>01 / IMPACT</span><strong>30<em>%</em></strong><p>Improvement in resume extraction performance</p><i/></div>
-            <div className="pp-stat-small"><span>02 / SCALE</span><strong>1k<em>+</em></strong><p>Daily API requests supported</p></div>
-            <div className="pp-stat-small"><span>03 / APPROACH</span><strong>End-to-end</strong><p>From interface to infrastructure</p></div>
+            <motion.div className="pp-stat-main" initial={reduceMotion ? false : { opacity: 0, scale: 0.94, y: 18 }} whileInView={{ opacity: 1, scale: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}><span>01 / IMPACT</span><strong>30<em>%</em></strong><p>Improvement in resume extraction performance</p><i/></div>
+            <motion.div className="pp-stat-small" initial={reduceMotion ? false : { opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.12, duration: 0.6 }}><span>02 / SCALE</span><strong>1k<em>+</em></strong><p>Daily API requests supported</p></div>
+            <motion.div className="pp-stat-small" initial={reduceMotion ? false : { opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.24, duration: 0.6 }}><span>03 / APPROACH</span><strong>End-to-end</strong><p>From interface to infrastructure</p></motion.div>
           </div>
         </div>
-        <div className="pp-principles pp-reveal">
-          <article><span>01</span><Code2/><h3>Thoughtful interfaces</h3><p>Clear, accessible experiences that make complex workflows feel simple.</p></article>
-          <article><span>02</span><Layers3/><h3>Reliable foundations</h3><p>Maintainable systems, sensible architecture and engineering with intent.</p></article>
-          <article><span>03</span><Cpu/><h3>Practical intelligence</h3><p>AI and automation applied where they solve real user problems.</p></article>
-        </div>
+        <motion.div className="pp-principles pp-reveal" variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.12 } } }} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
+          <motion.article variants={{ hidden: { opacity: 0, y: 22 }, visible: { opacity: 1, y: 0 } }} transition={{ duration: 0.55 }}><span>01</span><Code2/><h3>Thoughtful interfaces</h3><p>Clear, accessible experiences that make complex workflows feel simple.</p></article>
+          <motion.article variants={{ hidden: { opacity: 0, y: 22 }, visible: { opacity: 1, y: 0 } }} transition={{ duration: 0.55 }}><span>02</span><Layers3/><h3>Reliable foundations</h3><p>Maintainable systems, sensible architecture and engineering with intent.</p></article>
+          <motion.article variants={{ hidden: { opacity: 0, y: 22 }, visible: { opacity: 1, y: 0 } }} transition={{ duration: 0.55 }}><span>03</span><Cpu/><h3>Practical intelligence</h3><p>AI and automation applied where they solve real user problems.</p></motion.article>
+        </motion.div>
       </div>
-    </section>
+    </motion.section>
 
-    <section id="experience" data-pp-section className="pp-section pp-experience">
+    <motion.section id="experience" data-pp-section className="pp-section pp-experience" initial={reduceMotion ? false : { opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.08 }} transition={{ duration: 0.78, ease: [0.22, 1, 0.36, 1] }}>
       <div className="pp-container">
         <SectionHeading index="02" eyebrow="EXPERIENCE & EDUCATION" title="A journey of" accent="building and learning." copy="A growing engineering practice grounded in real products, collaboration and continuous learning."/>
         <div className="pp-experience-layout">
           <div className="pp-timeline">
             <div className="pp-timeline-label">PROFESSIONAL EXPERIENCE</div>
-            <article className="pp-timeline-item pp-reveal"><span className="pp-timeline-dot"/><div className="pp-timeline-meta"><span>HRFY.AI · KHARAR</span><time>JAN 2026 — MAY 2026</time></div><h3>Full-Stack Developer</h3><p>Worked across an AI interview platform, asynchronous backend services and production-facing React experiences.</p><ul><li>Built FastAPI services backed by MongoDB and MySQL, supporting 1,000+ daily API requests.</li><li>Delivered real-time interview workflows using LiveKit and WebSockets.</li><li>Contributed to automated evaluation, report generation and candidate-facing chatbot workflows.</li></ul></article>
+            <motion.article className="pp-timeline-item pp-reveal" initial={reduceMotion ? false : { opacity: 0, x: -28 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.65 }}><span className="pp-timeline-dot"/><div className="pp-timeline-meta"><span>HRFY.AI · KHARAR</span><time>JAN 2026 — MAY 2026</time></div><h3>Full-Stack Developer</h3><p>Worked across an AI interview platform, asynchronous backend services and production-facing React experiences.</p><ul><li>Built FastAPI services backed by MongoDB and MySQL, supporting 1,000+ daily API requests.</li><li>Delivered real-time interview workflows using LiveKit and WebSockets.</li><li>Contributed to automated evaluation, report generation and candidate-facing chatbot workflows.</li></ul></motion.article>
             <article className="pp-timeline-item pp-reveal"><span className="pp-timeline-dot"/><div className="pp-timeline-meta"><span>HRFY.AI · KHARAR</span><time>SEP 2025 — DEC 2025</time></div><h3>Software Developer Intern</h3><p>Built recruitment automation features and refined the user experience across the platform.</p><ul><li>Improved resume extraction performance by 30% through backend optimisation.</li><li>Reduced page load time by 40% using lazy loading and reusable components.</li><li>Translated product designs into responsive React and TypeScript interfaces.</li></ul></article>
           </div>
           <aside className="pp-education">
             <div className="pp-timeline-label">EDUCATION</div>
-            <article className="pp-education-card pp-reveal"><span>2026 — 2028</span><h3>MCA · AI & Machine Learning</h3><p>Vellore Institute of Technology</p><i>POSTGRADUATE</i></article>
+            <motion.article className="pp-education-card pp-reveal" initial={reduceMotion ? false : { opacity: 0, y: 22, scale: 0.98 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true }} transition={{ duration: 0.6 }}><span>2026 — 2028</span><h3>MCA · AI & Machine Learning</h3><p>Vellore Institute of Technology</p><i>POSTGRADUATE</i></motion.article>
             <article className="pp-education-card pp-reveal"><span>2023 — 2026</span><h3>BCA · Computer Applications</h3><p>Chandigarh University</p><i>CGPA 8.63 / 10</i></article>
             <div className="pp-recognition pp-reveal"><span>RECOGNITION</span><p><b>1st Place</b> · HackWithUttarPradesh</p><p><b>5-Star</b> · HackerRank Python & Java</p><p><b>AZ-900</b> · Azure Fundamentals</p></div>
           </aside>
         </div>
       </div>
-    </section>
+    </motion.section>
 
-    <section id="work" data-pp-section className="pp-section pp-work">
+    <motion.section id="work" data-pp-section className="pp-section pp-work" initial={reduceMotion ? false : { opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.08 }} transition={{ duration: 0.78, ease: [0.22, 1, 0.36, 1] }}>
       <div className="pp-container">
         <div className="pp-work-heading"><SectionHeading index="03" eyebrow="SELECTED WORK · 2024—2026" title="Ideas made" accent="tangible." copy="A selection of products and experiments built around accessibility, developer experience, wellness and business workflows."/><a className="pp-inline-link" href="https://github.com/developerscoders" target="_blank" rel="noopener noreferrer">More on GitHub <ArrowUpRight size={14}/></a></div>
         <div className="pp-filter-bar" role="group" aria-label="Filter projects">{filters.map(filter => <button key={filter} className={projectFilter === filter ? 'is-active' : ''} onClick={() => setProjectFilter(filter)}>{filter}<span>{filter === 'All' ? projects.length : projects.filter(p => p.group === filter).length}</span></button>)}</div>
         <motion.div layout className="pp-project-grid">{visibleProjects.map(project => <ProjectCard key={project.name} project={project}/>)}</motion.div>
       </div>
-    </section>
+    </motion.section>
 
-    <section id="skills" data-pp-section className="pp-section pp-skills">
+    <motion.section id="skills" data-pp-section className="pp-section pp-skills" initial={reduceMotion ? false : { opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.08 }} transition={{ duration: 0.78, ease: [0.22, 1, 0.36, 1] }}>
       <div className="pp-container">
         <SectionHeading index="04" eyebrow="TOOLS, SYSTEMS & CRAFT" title="A versatile" accent="engineering toolkit." copy="I choose tools based on the problem, with a focus on building complete, maintainable products."/>
         <div className="pp-skills-layout pp-reveal">
@@ -271,11 +273,14 @@ export default function ProfessionalPortfolio() {
                 </button>
               ))}
             </div>
-            <motion.div
+            <AnimatePresence mode="wait" initial={false}><motion.div
+              key={skillTab}
               className="pp-skill-content"
               role="tabpanel"
               initial={reduceMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
+              exit={reduceMotion ? undefined : { opacity: 0, y: -10 }}
+              transition={{ duration: reduceMotion ? 0 : 0.28 }}
             >
               <div className="pp-skill-content-head">
                 <span>CORE CAPABILITIES</span>
@@ -292,13 +297,13 @@ export default function ProfessionalPortfolio() {
                 <span><Zap size={13} /> ALWAYS LEARNING</span>
                 <span>BUILT THROUGH PRACTICE</span>
               </div>
-            </motion.div>
+            </motion.div></AnimatePresence>
           </div>
         </div>
       </div>
-    </section>
+    </motion.section>
 
-    <section id="contact" data-pp-section className="pp-section pp-contact">
+    <motion.section id="contact" data-pp-section className="pp-section pp-contact" initial={reduceMotion ? false : { opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.08 }} transition={{ duration: 0.78, ease: [0.22, 1, 0.36, 1] }}>
       <div className="pp-container">
         <div className="pp-contact-top"><SectionHeading index="05" eyebrow="HAVE A GOOD CHALLENGE?" title="Let’s build" accent="something meaningful." copy="Open to full-time engineering opportunities, thoughtful collaborations and conversations about products worth building."/></div>
         <div className="pp-contact-grid">
@@ -307,7 +312,7 @@ export default function ProfessionalPortfolio() {
         </div>
         <div className="pp-support-strip"><div><span>OPEN-SOURCE SUPPORT</span><strong>Enjoy what I build?</strong><p>Help me keep building accessible, useful and open developer tools.</p></div><a href="https://github.com/sponsors/developerscoders" target="_blank" rel="noopener noreferrer">Support on GitHub <ArrowUpRight size={15}/></a></div>
       </div>
-    </section>
+    </motion.section>
 
     <footer className="pp-footer"><a className="pp-footer-brand" href="#home">PB<span>.</span></a><span>DESIGNED & BUILT WITH CURIOSITY · 2026</span><span>© PALLAV BURNWAL</span><a href="#home">BACK TO TOP ↑</a></footer>
   </main>
