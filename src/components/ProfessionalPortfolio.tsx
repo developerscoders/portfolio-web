@@ -177,9 +177,12 @@ export default function ProfessionalPortfolio() {
   const heroVisualScale = useTransform(heroScrollProgress, [0, 1], [1, 1.1])
   const interludeRef = useRef<HTMLElement>(null)
   const { scrollYProgress: interludeProgress } = useScroll({ target: interludeRef, offset: ['start start', 'end end'] })
-  const inversionScale = useTransform(interludeProgress, [0, 0.76], [0.045, 12])
-  const interludeOpacity = useTransform(interludeProgress, [0.22, 0.4, 0.78, 0.94], [0, 1, 1, 0])
-  const interludeY = useTransform(interludeProgress, [0.22, 0.42], [34, 0])
+  // The reveal begins below the viewport, rises into view, then expands beyond every edge.
+  const inversionScale = useTransform(interludeProgress, [0, 0.22, 0.72, 0.94], [0.12, 0.42, 8.8, 10])
+  const inversionY = useTransform(interludeProgress, [0, 0.24, 0.72], ['78vh', '22vh', '-1vh'])
+  const interludeOpacity = useTransform(interludeProgress, [0.12, 0.27, 0.72, 0.9], [0, 1, 1, 0])
+  const interludeY = useTransform(interludeProgress, [0.12, 0.3, 0.78], [42, 0, -24])
+  const interludeCopyClip = useTransform(interludeProgress, [0.12, 0.34, 0.76, 0.92], ['inset(45% 0 45% 0)', 'inset(0% 0 0% 0)', 'inset(0% 0 0% 0)', 'inset(45% 0 45% 0)'])
 
   useEffect(() => {
     document.title = 'Pallav Burnwal — Full-Stack Developer & AI Engineer'
@@ -258,15 +261,18 @@ export default function ProfessionalPortfolio() {
       <div className="pp-hero-bottom pp-container"><span>SELECTED WORK & ENGINEERING JOURNEY</span><span>SCROLL DOWN <ArrowDownRight size={14}/></span></div>
     </section>
 
-    <section ref={interludeRef} className="pp-scroll-interlude" aria-label="A scroll-driven portfolio transition">
+    <section ref={interludeRef} className="pp-scroll-interlude" aria-label="Scroll-driven colour inversion transition">
       <div className="pp-interlude-sticky">
-        <motion.div className="pp-inversion-circle" style={{ scale: inversionScale }} aria-hidden="true" />
-        <motion.div className="pp-interlude-copy" style={{ opacity: interludeOpacity, y: interludeY }}>
+        <div className="pp-interlude-orbit pp-interlude-orbit-one" aria-hidden="true" />
+        <div className="pp-interlude-orbit pp-interlude-orbit-two" aria-hidden="true" />
+        <motion.div className="pp-inversion-circle" style={{ y: inversionY, scale: inversionScale }} aria-hidden="true" />
+        <motion.div className="pp-interlude-copy" style={{ opacity: interludeOpacity, y: interludeY, clipPath: interludeCopyClip }}>
           <span>THE PROCESS · THE PURPOSE</span>
           <h2>Good ideas deserve<br/><em>great execution.</em></h2>
           <p>From the first sketch to the final deployment — every detail moves the work forward.</p>
-          <i>KEEP SCROLLING ↓</i>
+          <i><span /> KEEP SCROLLING</i>
         </motion.div>
+        <div className="pp-interlude-index" aria-hidden="true"><span>01</span><i/> 05 — THE JOURNEY</div>
       </div>
     </section>
 
