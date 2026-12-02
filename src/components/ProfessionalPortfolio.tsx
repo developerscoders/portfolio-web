@@ -70,9 +70,9 @@ function SectionHeading({ index, eyebrow, title, accent, copy }: {
 }
 
 function ProjectCard({ project }: { project: typeof projects[number] }) {
-  return <a className={\`pp-project-card \${project.featured ? 'is-featured' : ''}\`} href={project.href} target="_blank" rel="noopener noreferrer">
+  return <a className={`pp-project-card ${project.featured ? 'is-featured' : ''}`} href={project.href} target="_blank" rel="noopener noreferrer">
     <div className="pp-project-art">
-      <img src={project.image} alt={\`\${project.name} product artwork\`} loading="lazy" />
+      <img src={project.image} alt={`${project.name} product artwork`} loading="lazy" />
       <span className="pp-project-index">{project.number} / 05</span>
       <span className="pp-project-open"><ArrowUpRight size={17} /></span>
     </div>
@@ -161,7 +161,7 @@ export default function ProfessionalPortfolio() {
     <header className="pp-header">
       <a className="pp-brand" href="#home" aria-label="Pallav Burnwal home"><span>PB</span><b>PALLAV<span>.</span></b></a>
       <nav className={menuOpen ? 'pp-nav is-open' : 'pp-nav'} aria-label="Main navigation">
-        {navItems.map(([label, id]) => <a key={id} className={activeSection === id ? 'is-active' : ''} href={\`#\${id}\`} onClick={() => setMenuOpen(false)}>{label}</a>)}
+        {navItems.map(([label, id]) => <a key={id} className={activeSection === id ? 'is-active' : ''} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a>)}
       </nav>
       <div className="pp-header-actions">
         <a className="pp-header-cta" href="#contact">Let’s talk <ArrowUpRight size={14}/></a>
@@ -254,7 +254,7 @@ export default function ProfessionalPortfolio() {
         <SectionHeading index="04" eyebrow="TOOLS, SYSTEMS & CRAFT" title="A versatile" accent="engineering toolkit." copy="I choose tools based on the problem, with a focus on building complete, maintainable products."/>
         <div className="pp-skills-layout pp-reveal">
           <div className="pp-skills-intro"><span>WHAT I WORK WITH</span><h3>From the first<br/>pixel to the<br/><em>production system.</em></h3><p>Comfortable moving across the stack, collaborating with product teams and learning whatever the problem requires.</p><div className="pp-skills-orbit"><div className="pp-orbit-ring pp-orbit-one"/><div className="pp-orbit-ring pp-orbit-two"/><div className="pp-orbit-core"><Code2 size={25}/></div><span className="pp-orbit-chip chip-a">JS</span><span className="pp-orbit-chip chip-b">AI</span><span className="pp-orbit-chip chip-c">API</span></div></div>
-          <div className="pp-skills-panel"><div className="pp-skill-tabs" role="tablist" aria-label="Technology categories">{(Object.keys(skillSets) as (keyof typeof skillSets)[]).map(tab => <button role="tab" aria-selected={skillTab === tab} className={skillTab === tab ? 'is-active' : ''} key={tab} onClick={() => setSkillTab(tab)}>{tab}</button>)}</div><div className="pp-skill-content" role="tabpanel"><div className="pp-skill-content-head"><span>CORE CAPABILITIES</span><span>0{(Object.keys(skillSets) as string[]).indexOf(skillTab) + 1} / 04</span></div><div className="pp-skill-pills">{skillSets[skillTab].map((skill, index) => <div key={skill} style={{ transitionDelay: \`\${index * 45}ms\` }}><Check size={14}/>{skill}</div>)}</div><div className="pp-skill-foot"><span><Zap size={13}/> ALWAYS LEARNING</span><span>BUILT THROUGH PRACTICE</span></div></div></div>
+          <div className="pp-skills-panel"><div className="pp-skill-tabs" role="tablist" aria-label="Technology categories">{(Object.keys(skillSets) as (keyof typeof skillSets)[]).map(tab => <button role="tab" aria-selected={skillTab === tab} className={skillTab === tab ? 'is-active' : ''} key={tab} onClick={() => setSkillTab(tab)}>{tab}</button>)}</div><div className="pp-skill-content" role="tabpanel"><div className="pp-skill-content-head"><span>CORE CAPABILITIES</span><span>0{(Object.keys(skillSets) as string[]).indexOf(skillTab) + 1} / 04</span></div><div className="pp-skill-pills">{skillSets[skillTab].map((skill, index) => <div key={skill} style={{ transitionDelay: `${index * 45}ms` }}><Check size={14}/>{skill}</div>)}</div><div className="pp-skill-foot"><span><Zap size={13}/> ALWAYS LEARNING</span><span>BUILT THROUGH PRACTICE</span></div></div></div>
         </div>
       </div>
     </section>
