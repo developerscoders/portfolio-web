@@ -266,3 +266,17 @@ button{color:inherit}
 /* Pointer-driven hero depth; uses the independent translate property so Motion transforms remain intact. */
 .pp-hero-visual{translate:var(--pp-parallax-x,0px) var(--pp-parallax-y,0px);transition:translate .24s ease-out}
 @media(prefers-reduced-motion:reduce){.pp-hero-visual{translate:none;transition:none}}
+
+
+/* Scroll-driven chapter transition inspired by 21st.dev's inversion-circle interaction. */
+.pp-scroll-interlude{position:relative;height:220svh;background:#080d16;isolation:isolate}
+.pp-interlude-sticky{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:center}
+.pp-inversion-circle{position:absolute;left:50%;top:50%;width:22vmax;height:22vmax;min-width:250px;min-height:250px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d4fff1 0%,#a4e4d2 38%,#65bba9 100%);box-shadow:0 0 100px #83aaff22;transform-origin:center;will-change:transform}
+.pp-interlude-copy{position:relative;z-index:1;width:min(760px,calc(100% - 48px));text-align:center;color:#07151b;will-change:transform,opacity}
+.pp-interlude-copy>span{font:9px 'DM Mono',monospace;letter-spacing:.2em}
+.pp-interlude-copy h2{margin:22px 0 14px;font:600 clamp(42px,7vw,82px)/.98 'Space Grotesk',sans-serif;letter-spacing:-.075em}
+.pp-interlude-copy h2 em{font-style:normal;color:#1a5b62}
+.pp-interlude-copy p{max-width:480px;margin:0 auto;color:#17464d;font-size:13px;line-height:1.8}
+.pp-interlude-copy>i{display:inline-block;margin-top:32px;font:8px 'DM Mono',monospace;letter-spacing:.18em;font-style:normal;color:#1b6263}
+@media(max-width:760px){.pp-scroll-interlude{height:190svh}.pp-interlude-sticky{min-height:500px}.pp-inversion-circle{width:30vmax;height:30vmax}.pp-interlude-copy{width:calc(100% - 36px)}.pp-interlude-copy h2{font-size:clamp(40px,10vw,62px)}}
+@media(prefers-reduced-motion:reduce){.pp-scroll-interlude{height:auto;min-height:420px}.pp-interlude-sticky{position:relative;min-height:420px}.pp-inversion-circle{display:none}.pp-interlude-copy{opacity:1!important;transform:none!important;color:var(--text)}.pp-interlude-copy h2 em{color:var(--blue)}.pp-interlude-copy p,.pp-interlude-copy>i{color:#aabbd0}}
