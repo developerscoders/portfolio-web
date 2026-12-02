@@ -180,9 +180,9 @@ export default function ProfessionalPortfolio() {
   // The reveal begins below the viewport, rises into view, then expands beyond every edge.
   const inversionScale = useTransform(interludeProgress, [0, 0.22, 0.72, 0.94], [0.12, 0.42, 8.8, 10])
   const inversionY = useTransform(interludeProgress, [0, 0.24, 0.72], ['78vh', '22vh', '-1vh'])
-  const interludeOpacity = useTransform(interludeProgress, [0.12, 0.27, 0.72, 0.9], [0, 1, 1, 0])
-  const interludeY = useTransform(interludeProgress, [0.12, 0.3, 0.78], [42, 0, -24])
-  const interludeCopyClip = useTransform(interludeProgress, [0.12, 0.34, 0.76, 0.92], ['inset(45% 0 45% 0)', 'inset(0% 0 0% 0)', 'inset(0% 0 0% 0)', 'inset(45% 0 45% 0)'])
+  const interludeOpacity = useTransform(interludeProgress, [0.32, 0.44, 0.76, 0.92], [0, 1, 1, 0])
+  const interludeY = useTransform(interludeProgress, [0.32, 0.46, 0.8], [42, 0, -24])
+  const interludeCopyClip = useTransform(interludeProgress, [0.3, 0.44, 0.78, 0.94], ['inset(45% 0 45% 0)', 'inset(0% 0 0% 0)', 'inset(0% 0 0% 0)', 'inset(45% 0 45% 0)'])
 
   useEffect(() => {
     document.title = 'Pallav Burnwal — Full-Stack Developer & AI Engineer'
