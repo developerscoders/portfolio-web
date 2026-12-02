@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
 import {
   ArrowDownRight, ArrowUpRight, Check, Code2, Cpu, ExternalLink,
   Github, Layers3, Linkedin, Mail, MapPin, Menu, Send, Sparkles, X, Zap
@@ -157,16 +157,23 @@ export default function ProfessionalPortfolio() {
   const filters = ['All', 'AI', 'Developer tools', 'Platforms']
   const visibleProjects = useMemo(() => projectFilter === 'All' ? projects : projects.filter(project => project.group === projectFilter), [projectFilter])
 
+  // Continuous scroll-linked motion: page progress, hero depth and a chapter transition.
+  const { scrollYProgress: pageScrollProgress } = useScroll()
+  const smoothPageProgress = useSpring(pageScrollProgress, { stiffness: 120, damping: 30, restDelta: 0.001 })
+  const heroRef = useRef<HTMLElement>(null)
+  const { scrollYProgress: heroScrollProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
+  const heroCopyY = useTransform(heroScrollProgress, [0, 1], [0, -105])
+  const heroCopyOpacity = useTransform(heroScrollProgress, [0, 0.78], [1, 0])
+  const heroVisualY = useTransform(heroScrollProgress, [0, 1], [0, 150])
+  const heroVisualScale = useTransform(heroScrollProgress, [0, 1], [1, 1.1])
+  const interludeRef = useRef<HTMLElement>(null)
+  const { scrollYProgress: interludeProgress } = useScroll({ target: interludeRef, offset: ['start start', 'end end'] })
+  const inversionScale = useTransform(interludeProgress, [0, 0.76], [0.045, 12])
+  const interludeOpacity = useTransform(interludeProgress, [0.22, 0.4, 0.78, 0.94], [0, 1, 1, 0])
+  const interludeY = useTransform(interludeProgress, [0.22, 0.42], [34, 0])
+
   useEffect(() => {
     document.title = 'Pallav Burnwal — Full-Stack Developer & AI Engineer'
-    const progress = document.querySelector<HTMLElement>('.pp-scroll-progress span')
-    const updateProgress = () => {
-      if (!progress) return
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight
-      progress.style.transform = `scaleX(${scrollable > 0 ? window.scrollY / scrollable : 0})`
-    }
-    updateProgress()
-    window.addEventListener('scroll', updateProgress, { passive: true })
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) setActiveSection(entry.target.id)
@@ -182,12 +189,12 @@ export default function ProfessionalPortfolio() {
       })
     }, { threshold: 0.12 })
     document.querySelectorAll('.pp-reveal').forEach(node => revealObserver.observe(node))
-    return () => { observer.disconnect(); revealObserver.disconnect(); window.removeEventListener('scroll', updateProgress) }
+    return () => { observer.disconnect(); revealObserver.disconnect() }
   }, [])
 
   return <main className="professional-portfolio">
     <div className="pp-grain" aria-hidden="true" />
-    <div className="pp-scroll-progress" aria-hidden="true"><motion.span initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.2, ease: "easeOut" }} /></div>
+    <div className="pp-scroll-progress" aria-hidden="true"><motion.span style={{ scaleX: reduceMotion ? pageScrollProgress : smoothPageProgress }} /></div>
     <motion.header className="pp-header" initial={reduceMotion ? false : { y: -36, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}>
       <a className="pp-brand" href="#home" aria-label="Pallav Burnwal home"><span>PB</span><b>PALLAV<span>.</span></b></a>
       <AnimatePresence initial={false}>
@@ -201,7 +208,7 @@ export default function ProfessionalPortfolio() {
       </div>
     </motion.header>
 
-    <section id="home" data-pp-section className="pp-hero"
+    <section id="home" ref={heroRef} data-pp-section className="pp-hero"
       onPointerMove={event => {
         if (reduceMotion || event.pointerType !== 'mouse') return
         const rect = event.currentTarget.getBoundingClientRect()
@@ -215,7 +222,7 @@ export default function ProfessionalPortfolio() {
         event.currentTarget.style.setProperty('--pp-parallax-y', '0px')
       }}>
       <div className="pp-hero-grid pp-container">
-        <motion.div className="pp-hero-copy" initial={reduceMotion ? false : "hidden"} animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.12, delayChildren: 0.18 } } }}>
+        <motion.div className="pp-hero-copy" style={{ y: heroCopyY, opacity: heroCopyOpacity }} initial={reduceMotion ? false : "hidden"} animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.12, delayChildren: 0.18 } } }}>
           <Eyebrow>FULL-STACK DEVELOPER <i>·</i> AI ENGINEER <i>·</i> INDIA</Eyebrow>
           <div className="pp-availability"><span /> OPEN TO ENGINEERING OPPORTUNITIES <span className="pp-availability-line"/></div>
           <motion.h1 variants={{ hidden: { opacity: 0, y: 35, filter: "blur(10px)" }, visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1] } } }}>I build digital<br/>products with<br/><em>purpose.</em></motion.h1>
@@ -226,7 +233,7 @@ export default function ProfessionalPortfolio() {
           </div>
           <div className="pp-hero-foot"><span><MapPin size={13}/> Based in India · Working globally</span><span className="pp-scroll-note">SCROLL TO EXPLORE <i/></span></div>
         </motion.div>
-        <motion.div className="pp-hero-visual" initial={reduceMotion ? false : { opacity: 0, x: 48, scale: 0.96 }} animate={{ opacity: 1, x: 0, scale: 1 }} transition={{ duration: 1, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}>
+        <motion.div className="pp-hero-visual" style={{ y: heroVisualY, scale: heroVisualScale }} initial={reduceMotion ? false : { opacity: 0, x: 48 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}>
           <div className="pp-photo-frame">
             <div className="pp-photo-top"><span>INDEPENDENT BUILDER</span><span>EST. 2026</span></div>
             <img src="/pallav_avatar.jpg" alt="Portrait of Pallav Burnwal" fetchPriority="high"/>
@@ -240,6 +247,18 @@ export default function ProfessionalPortfolio() {
         </motion.div>
       </div>
       <div className="pp-hero-bottom pp-container"><span>SELECTED WORK & ENGINEERING JOURNEY</span><span>SCROLL DOWN <ArrowDownRight size={14}/></span></div>
+    </section>
+
+    <section ref={interludeRef} className="pp-scroll-interlude" aria-label="A scroll-driven portfolio transition">
+      <div className="pp-interlude-sticky">
+        <motion.div className="pp-inversion-circle" style={{ scale: inversionScale }} aria-hidden="true" />
+        <motion.div className="pp-interlude-copy" style={{ opacity: interludeOpacity, y: interludeY }}>
+          <span>THE PROCESS · THE PURPOSE</span>
+          <h2>Good ideas deserve<br/><em>great execution.</em></h2>
+          <p>From the first sketch to the final deployment — every detail moves the work forward.</p>
+          <i>KEEP SCROLLING ↓</i>
+        </motion.div>
+      </div>
     </section>
 
     <motion.section id="about" data-pp-section className="pp-section pp-about" initial={reduceMotion ? false : { opacity: 0, y: 34 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.08 }} transition={{ duration: 0.78, ease: [0.22, 1, 0.36, 1] }}>
