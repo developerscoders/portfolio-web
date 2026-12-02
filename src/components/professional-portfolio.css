@@ -273,12 +273,12 @@ button{color:inherit}
 .pp-scroll-interlude{position:relative;height:235svh;background:#080d16;isolation:isolate;z-index:1}
 .pp-interlude-sticky{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:center;isolation:isolate;background:radial-gradient(ellipse at 50% 110%,#14243a 0%,#080d16 58%)}
 .pp-inversion-circle{position:absolute;z-index:0;left:50%;top:50%;width:28vmax;height:28vmax;min-width:280px;min-height:280px;border-radius:50%;background:radial-gradient(circle at 34% 26%,#e5fff7 0%,#b5f0df 34%,#83d3c2 68%,#54aa9c 100%);box-shadow:0 0 90px #83d7c455,0 0 220px #83d7c422;transform-origin:center;will-change:transform}
-.pp-interlude-copy{position:relative;z-index:2;width:min(800px,calc(100% - 48px));padding:30px 0;text-align:center;color:#071b20;will-change:transform,opacity,clip-path}
-.pp-interlude-copy>span{display:inline-block;font:9px 'DM Mono',monospace;letter-spacing:.22em;color:#236a69}
-.pp-interlude-copy h2{margin:24px 0 17px;font:600 clamp(46px,7.4vw,94px)/.94 'Space Grotesk',sans-serif;letter-spacing:-.078em}
-.pp-interlude-copy h2 em{font-style:normal;color:#176b69}
-.pp-interlude-copy p{max-width:510px;margin:0 auto;color:#245b5d;font-size:14px;line-height:1.9}
-.pp-interlude-copy>i{display:inline-flex;align-items:center;gap:10px;margin-top:34px;font:8px 'DM Mono',monospace;letter-spacing:.2em;font-style:normal;color:#1b6263}
+.pp-interlude-copy{position:relative;z-index:2;width:min(800px,calc(100% - 48px));padding:30px 0;text-align:center;color:#eaf5f4;will-change:transform,opacity}
+.pp-interlude-copy>span{display:inline-block;font:9px 'DM Mono',monospace;letter-spacing:.22em;color:inherit}
+.pp-interlude-copy h2{margin:24px 0 17px;font:600 clamp(46px,7.4vw,94px)/.94 'Space Grotesk',sans-serif;letter-spacing:-.078em;color:inherit}
+.pp-interlude-copy h2 em{font-style:normal;color:inherit}
+.pp-interlude-copy p{max-width:510px;margin:0 auto;color:inherit;font-size:14px;line-height:1.9;opacity:.82}
+.pp-interlude-copy>i{display:inline-flex;align-items:center;gap:10px;margin-top:34px;font:8px 'DM Mono',monospace;letter-spacing:.2em;font-style:normal;color:inherit;opacity:.86}
 .pp-interlude-copy>i span{width:24px;height:1px;background:#1b6263;animation:pp-line-pulse 1.7s ease-in-out infinite}
 .pp-interlude-orbit{position:absolute;z-index:1;left:50%;top:50%;width:min(68vmin,620px);aspect-ratio:1;border:1px solid #b6f2e522;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
 .pp-interlude-orbit-two{width:min(86vmin,790px);border-style:dashed;border-color:#b6f2e512;animation:pp-spin 55s linear infinite}
