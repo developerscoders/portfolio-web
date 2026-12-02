@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import {
-  ArrowDownRight, ArrowRight, ArrowUpRight, Check, Code2, Cpu, ExternalLink,
-  Github, Globe2, Layers3, Linkedin, Mail, MapPin, Menu, MessageCircle,
-  MonitorSmartphone, Send, Sparkles, X, Zap
+  ArrowDownRight, ArrowUpRight, Check, Code2, Cpu, ExternalLink,
+  Github, Layers3, Linkedin, Mail, MapPin, Menu, Send, Sparkles, X, Zap, type ReactNode
 } from 'lucide-react'
 import './professional-portfolio.css'
 
@@ -54,7 +53,7 @@ const navItems = [
   ['About', 'about'], ['Experience', 'experience'], ['Work', 'work'], ['Skills', 'skills'], ['Contact', 'contact'],
 ] as const
 
-function Eyebrow({ children }: { children: React.ReactNode }) {
+function Eyebrow({ children }: { children: ReactNode }) {
   return <div className="pp-eyebrow"><span />{children}</div>
 }
 
@@ -128,6 +127,14 @@ export default function ProfessionalPortfolio() {
 
   useEffect(() => {
     document.title = 'Pallav Burnwal — Full-Stack Developer & AI Engineer'
+    const progress = document.querySelector<HTMLElement>('.pp-scroll-progress span')
+    const updateProgress = () => {
+      if (!progress) return
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight
+      progress.style.transform = `scaleX(${scrollable > 0 ? window.scrollY / scrollable : 0})`
+    }
+    updateProgress()
+    window.addEventListener('scroll', updateProgress, { passive: true })
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) setActiveSection(entry.target.id)
@@ -143,7 +150,7 @@ export default function ProfessionalPortfolio() {
       })
     }, { threshold: 0.12 })
     document.querySelectorAll('.pp-reveal').forEach(node => revealObserver.observe(node))
-    return () => { observer.disconnect(); revealObserver.disconnect() }
+    return () => { observer.disconnect(); revealObserver.disconnect(); window.removeEventListener('scroll', updateProgress) }
   }, [])
 
   return <main className="professional-portfolio">
