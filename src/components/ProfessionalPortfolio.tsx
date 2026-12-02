@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import {
   ArrowDownRight, ArrowUpRight, Check, Code2, Cpu, ExternalLink,
@@ -55,6 +55,33 @@ const skillSets = {
 const navItems = [
   ['About', 'about'], ['Experience', 'experience'], ['Work', 'work'], ['Skills', 'skills'], ['Contact', 'contact'],
 ] as const
+
+function AnimatedMetric({ value, compact = false }: { value: number; compact?: boolean }) {
+  const [count, setCount] = useState(0)
+  const ref = useRef<HTMLSpanElement>(null)
+  const reduceMotion = useReducedMotion()
+  useEffect(() => {
+    const node = ref.current
+    if (!node) return
+    if (reduceMotion) { setCount(value); return }
+    let frame = 0
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      const start = performance.now()
+      const tick = (now: number) => {
+        const progress = Math.min((now - start) / 1150, 1)
+        const eased = 1 - Math.pow(1 - progress, 3)
+        setCount(Math.round(value * eased))
+        if (progress < 1) frame = requestAnimationFrame(tick)
+      }
+      frame = requestAnimationFrame(tick)
+      observer.disconnect()
+    }, { threshold: 0.65 })
+    observer.observe(node)
+    return () => { observer.disconnect(); if (frame) cancelAnimationFrame(frame) }
+  }, [value, reduceMotion])
+  return <span ref={ref}>{compact && count >= 1000 ? `${Math.round(count / 1000)}k` : count.toLocaleString('en-IN')}</span>
+}
 
 function Eyebrow({ children }: { children: ReactNode }) {
   return <div className="pp-eyebrow"><span />{children}</div>
@@ -174,7 +201,19 @@ export default function ProfessionalPortfolio() {
       </div>
     </motion.header>
 
-    <section id="home" data-pp-section className="pp-hero">
+    <section id="home" data-pp-section className="pp-hero"
+      onPointerMove={event => {
+        if (reduceMotion || event.pointerType !== 'mouse') return
+        const rect = event.currentTarget.getBoundingClientRect()
+        const x = (event.clientX - rect.left) / rect.width - 0.5
+        const y = (event.clientY - rect.top) / rect.height - 0.5
+        event.currentTarget.style.setProperty('--pp-parallax-x', `${x * -12}px`)
+        event.currentTarget.style.setProperty('--pp-parallax-y', `${y * -10}px`)
+      }}
+      onPointerLeave={event => {
+        event.currentTarget.style.setProperty('--pp-parallax-x', '0px')
+        event.currentTarget.style.setProperty('--pp-parallax-y', '0px')
+      }}>
       <div className="pp-hero-grid pp-container">
         <motion.div className="pp-hero-copy" initial={reduceMotion ? false : "hidden"} animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.12, delayChildren: 0.18 } } }}>
           <Eyebrow>FULL-STACK DEVELOPER <i>·</i> AI ENGINEER <i>·</i> INDIA</Eyebrow>
@@ -214,8 +253,8 @@ export default function ProfessionalPortfolio() {
             <a className="pp-inline-link" href="mailto:pallavburnwal@gmail.com">More about my approach <ArrowUpRight size={14}/></a>
           </div>
           <div className="pp-stat-board pp-reveal">
-            <motion.div className="pp-stat-main" initial={reduceMotion ? false : { opacity: 0, scale: 0.94, y: 18 }} whileInView={{ opacity: 1, scale: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}><span>01 / IMPACT</span><strong>30<em>%</em></strong><p>Improvement in resume extraction performance</p><i/></motion.div>
-            <motion.div className="pp-stat-small" initial={reduceMotion ? false : { opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.12, duration: 0.6 }}><span>02 / SCALE</span><strong>1k<em>+</em></strong><p>Daily API requests supported</p></motion.div>
+            <motion.div className="pp-stat-main" initial={reduceMotion ? false : { opacity: 0, scale: 0.94, y: 18 }} whileInView={{ opacity: 1, scale: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}><span>01 / IMPACT</span><strong><AnimatedMetric value={30}/><em>%</em></strong><p>Improvement in resume extraction performance</p><i/></motion.div>
+            <motion.div className="pp-stat-small" initial={reduceMotion ? false : { opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.12, duration: 0.6 }}><span>02 / SCALE</span><strong><AnimatedMetric value={1000} compact/><em>+</em></strong><p>Daily API requests supported</p></motion.div>
             <motion.div className="pp-stat-small" initial={reduceMotion ? false : { opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.24, duration: 0.6 }}><span>03 / APPROACH</span><strong>End-to-end</strong><p>From interface to infrastructure</p></motion.div>
           </div>
         </div>
