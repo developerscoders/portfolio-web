@@ -90,20 +90,29 @@ function Eyebrow({ children }: { children: ReactNode }) {
 function SectionHeading({ index, eyebrow, title, accent, copy }: {
   index: string; eyebrow: string; title: string; accent?: string; copy?: string
 }) {
-  return <div className="pp-section-heading">
+  const headingRef = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({ target: headingRef, offset: ['start end', 'end start'] })
+  const headingY = useTransform(scrollYProgress, [0, 1], [24, -24])
+  return <motion.div ref={headingRef} className="pp-section-heading" style={{ y: headingY }}>
     <div className="pp-heading-meta"><span>{index}</span><i />{eyebrow}</div>
     <h2>{title} {accent && <em>{accent}</em>}</h2>
     {copy && <p>{copy}</p>}
-  </div>
+  </motion.div>
 }
 
 function ProjectCard({ project }: { project: typeof projects[number] }) {
   const reduceMotion = useReducedMotion()
+  const artRef = useRef<HTMLDivElement>(null)
+  const { scrollYProgress: artProgress } = useScroll({ target: artRef, offset: ['start end', 'end start'] })
+  const artY = useTransform(artProgress, [0, 1], [28, -28])
+  const artScale = useTransform(artProgress, [0, 1], [1.12, 1.12])
   return <motion.a layout initial={reduceMotion ? false : { opacity: 0, y: 28, filter: 'blur(8px)' }} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }} whileHover={reduceMotion ? undefined : { y: -9, scale: 1.012, transition: { type: 'spring', stiffness: 280, damping: 22 } }} className={`pp-project-card ${project.featured ? 'is-featured' : ''}`} href={project.href} target="_blank" rel="noopener noreferrer">
-    <div className="pp-project-art">
+    <div className="pp-project-art" ref={artRef}>
+      <motion.div className="pp-project-art-inner" style={{ y: artY, scale: artScale }}>
       <img src={project.image} alt={`${project.name} product artwork`} loading="lazy" />
       <span className="pp-project-index">{project.number} / 05</span>
       <span className="pp-project-open"><ArrowUpRight size={17} /></span>
+      </motion.div>
     </div>
     <div className="pp-project-info">
       <div className="pp-project-category">{project.category}</div>
