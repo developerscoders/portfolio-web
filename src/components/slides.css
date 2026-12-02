@@ -533,3 +533,15 @@ button,a{font:inherit}
 .github-sponsor-visual-caption small{color:#c8d5d8;font-size:10px;letter-spacing:.04em}
 @media(max-width:900px){.github-sponsor-panel{grid-template-columns:1fr;gap:16px}.github-sponsor-copy{width:100%}.github-sponsor-visual{width:100%;min-height:210px}.github-sponsor-visual img{min-height:210px}}
 @media(max-width:600px){.github-sponsor-panel{padding:16px;margin-top:16px}.github-sponsor-visual,.github-sponsor-visual img{min-height:180px}.github-sponsor-visual-caption{left:13px;bottom:12px}}
+
+/* Scroll-triggered project reveals: each card animates as it enters the chapter viewport. */
+.project-card-link{opacity:0;transform:translate3d(0,26px,0) scale(.985);transition:opacity .65s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform}
+.project-card-link.is-in-view{opacity:1;transform:translate3d(0,0,0) scale(1)}
+.project-card-link:nth-child(2){transition-delay:.06s}
+.project-card-link:nth-child(3){transition-delay:.12s}
+.project-card-link:nth-child(4){transition-delay:.18s}
+.project-card-link:nth-child(5){transition-delay:.24s}
+.project-image-wrap{isolation:isolate;border:1px solid #d5c38a26;border-radius:12px}
+.project-preview-image{object-fit:cover;object-position:center;filter:saturate(.96) contrast(1.04);transition:transform .85s cubic-bezier(.2,.7,.2,1),filter .5s ease}
+.project-card-link:hover .project-preview-image{transform:scale(1.075);filter:saturate(1.18) contrast(1.06)}
+@media(prefers-reduced-motion:reduce){.project-card-link,.project-preview-image{transition:none!important;transform:none!important;opacity:1!important}}
