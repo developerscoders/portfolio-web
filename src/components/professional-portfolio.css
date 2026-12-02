@@ -280,3 +280,9 @@ button{color:inherit}
 .pp-interlude-copy>i{display:inline-block;margin-top:32px;font:8px 'DM Mono',monospace;letter-spacing:.18em;font-style:normal;color:#1b6263}
 @media(max-width:760px){.pp-scroll-interlude{height:190svh}.pp-interlude-sticky{min-height:500px}.pp-inversion-circle{width:30vmax;height:30vmax}.pp-interlude-copy{width:calc(100% - 36px)}.pp-interlude-copy h2{font-size:clamp(40px,10vw,62px)}}
 @media(prefers-reduced-motion:reduce){.pp-scroll-interlude{height:auto;min-height:420px}.pp-interlude-sticky{position:relative;min-height:420px}.pp-inversion-circle{display:none}.pp-interlude-copy{opacity:1!important;transform:none!important;color:var(--text)}.pp-interlude-copy h2 em{color:var(--blue)}.pp-interlude-copy p,.pp-interlude-copy>i{color:#aabbd0}}
+
+/* Layered project artwork gives the scroll parallax room to breathe. */
+.pp-project-art{isolation:isolate}
+.pp-project-art-inner{position:absolute;inset:0;will-change:transform}
+.pp-project-art-inner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(prefers-reduced-motion:reduce){.pp-project-art-inner{transform:none!important;will-change:auto}}
