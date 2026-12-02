@@ -188,6 +188,22 @@ export default function PortfolioSlides() {
   }, [active, goTo])
   useEffect(() => { if (stageRef.current) stageRef.current.scrollTop = 0 }, [active])
   useEffect(() => {
+    const root = stageRef.current
+    if (!root) return
+    const cards = Array.from(root.querySelectorAll<HTMLElement>('.project-card-link'))
+    if (!cards.length) return
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in-view')
+          observer.unobserve(entry.target)
+        }
+      })
+    }, { root, threshold: 0.12, rootMargin: '0px 0px -5% 0px' })
+    cards.forEach(card => observer.observe(card))
+    return () => observer.disconnect()
+  }, [active])
+  useEffect(() => {
     const node = videoRef.current
     if (!node) return
     if (loadedVideo.current !== chapter.file) {
