@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type TouchEvent } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type MouseEvent, type TouchEvent, type ReactNode } from 'react'
 
-type Props = { children: React.ReactNode; className?: string }
+type Props = { children: ReactNode; className?: string }
 
 /**
  * Adapted from 21st.dev's Optimized Tilt Card by sh20raj.
