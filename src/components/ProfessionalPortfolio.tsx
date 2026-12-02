@@ -181,7 +181,7 @@ export default function ProfessionalPortfolio() {
   // produces an empty panel. The circle rises from below, then grows past the viewport.
   const inversionScale = useTransform(interludeProgress, [0, 0.2, 0.7, 0.94], [0.12, 0.48, 8.8, 10])
   const inversionY = useTransform(interludeProgress, [0, 0.24, 0.7], ['78vh', '18vh', '-1vh'])
-  const interludeOpacity = useTransform(interludeProgress, [0, 0.07, 0.84, 0.96], [0, 1, 1, 0])
+  const interludeOpacity = useTransform(interludeProgress, [0, 0.05, 0.84, 0.96], [1, 1, 1, 0])
   const interludeY = useTransform(interludeProgress, [0, 0.1, 0.84, 0.96], [28, 0, 0, -28])
   const interludeColor = useTransform(interludeProgress, [0, 0.34, 0.5, 0.9], ['#eaf5f4', '#eaf5f4', '#071b20', '#071b20'])
 
