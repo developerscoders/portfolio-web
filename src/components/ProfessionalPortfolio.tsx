@@ -1,7 +1,7 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
 import {
   ArrowDownRight, ArrowUpRight, Check, Code2, Cpu, ExternalLink,
-  Github, Layers3, Linkedin, Mail, MapPin, Menu, Send, Sparkles, X, Zap, type ReactNode
+  Github, Layers3, Linkedin, Mail, MapPin, Menu, Send, Sparkles, X, Zap
 } from 'lucide-react'
 import './professional-portfolio.css'
 
