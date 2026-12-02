@@ -5,7 +5,7 @@ import {
 } from 'lucide-react'
 import './professional-portfolio.css'
 
-const projects = [
+type Project = { name: string; category: string; group: string; description: string; stack: string[]; image: string; href: string; label: string; number: string; featured?: boolean }\n\nconst projects: Project[] = [
   {
     name: 'Uvilox AI', category: 'AI & ACCESSIBILITY', group: 'AI',
     description: 'Making communication more accessible through sign-language experiences, real-time translation and browser-first calling.',
