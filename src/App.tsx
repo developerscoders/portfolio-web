@@ -1,5 +1,5 @@
-import PortfolioSlides from './components/PortfolioSlides'
+import ProfessionalPortfolio from './components/ProfessionalPortfolio'
 
 export default function App() {
-  return <PortfolioSlides />
+  return <ProfessionalPortfolio />
 }
