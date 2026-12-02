@@ -234,3 +234,31 @@ button{color:inherit}
 .pp-filter-bar button.is-active:after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:1px;background:#a8c5ff;box-shadow:0 0 12px #83aaff}
 @keyframes pp-aurora-drift{0%{transform:translate3d(0,0,0) scale(.92)}100%{transform:translate3d(-28px,24px,0) scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.pp-hero:before,.pp-hero:after{animation:none}}
+
+/* Full-page interaction and motion polish */
+.pp-nav a{position:relative}
+.pp-nav-indicator{position:absolute;left:0;right:0;bottom:3px;height:2px;border-radius:2px;background:linear-gradient(90deg,#83aaff,#a4e4d2);box-shadow:0 0 12px #83aaff88}
+.pp-section{will-change:transform,opacity}
+.pp-timeline-item,.pp-education-card,.pp-principles article,.pp-stat-main,.pp-stat-small{will-change:transform,opacity}
+.pp-timeline-item{transition:border-color .25s ease}
+.pp-timeline-item:hover .pp-timeline-dot{box-shadow:0 0 0 6px #83aaff18,0 0 20px #83aaffaa}
+.pp-education-card{transition:border-color .3s ease,background .3s ease,transform .3s ease}
+.pp-education-card:hover{transform:translateY(-4px);border-color:#83aaff66;background:linear-gradient(145deg,#192b43,#101c2c)}
+.pp-principles article{transition:border-color .3s ease,transform .3s ease,background .3s ease}
+.pp-principles article:hover{transform:translateY(-6px);border-color:#83aaff66;background:#142238}
+.pp-stat-small:hover,.pp-stat-main:hover{border-color:#83aaff66}
+.pp-skill-pills>div{transition:transform .25s ease,border-color .25s ease,background .25s ease}
+.pp-skill-pills>div:hover{transform:translateX(5px);border-color:#83aaff66;background:#122238}
+.pp-button,.pp-header-cta,.pp-support-strip>a,.pp-social-links a,.pp-inline-link{transition:transform .25s ease,color .25s ease,background .25s ease,border-color .25s ease}
+.pp-button:hover,.pp-header-cta:hover,.pp-support-strip>a:hover{transform:translateY(-3px)}
+.pp-text-link:hover,.pp-inline-link:hover{color:#dce8ff}
+.pp-contact-form{transition:border-color .3s ease,box-shadow .3s ease}
+.pp-contact-form:focus-within{border-color:#83aaff66;box-shadow:0 25px 75px #0005,0 0 0 1px #83aaff18}
+.pp-photo-frame{animation:pp-photo-float 8s ease-in-out infinite}
+.pp-note-bottom{animation:pp-note-breathe 4.5s ease-in-out infinite}
+.pp-hero-actions .pp-button-primary{animation:pp-cta-glow 5s ease-in-out infinite}
+@keyframes pp-photo-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes pp-note-breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes pp-cta-glow{0%,100%{box-shadow:0 10px 30px #4d83ff22}50%{box-shadow:0 12px 38px #4d83ff48}}
+@media(max-width:760px){.pp-nav{transform-origin:top center}.pp-nav.is-open{display:flex}.pp-nav-indicator{left:auto;width:22px;right:4px;top:50%;bottom:auto;transform:translateY(-50%)}}
+@media(prefers-reduced-motion:reduce){.pp-photo-frame,.pp-note-bottom,.pp-hero-actions .pp-button-primary{animation:none}.pp-section,.pp-timeline-item,.pp-education-card,.pp-principles article,.pp-stat-main,.pp-stat-small{will-change:auto}}
