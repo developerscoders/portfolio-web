@@ -214,14 +214,14 @@ export default function ProfessionalPortfolio() {
             <a className="pp-inline-link" href="mailto:pallavburnwal@gmail.com">More about my approach <ArrowUpRight size={14}/></a>
           </div>
           <div className="pp-stat-board pp-reveal">
-            <motion.div className="pp-stat-main" initial={reduceMotion ? false : { opacity: 0, scale: 0.94, y: 18 }} whileInView={{ opacity: 1, scale: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}><span>01 / IMPACT</span><strong>30<em>%</em></strong><p>Improvement in resume extraction performance</p><i/></div>
-            <motion.div className="pp-stat-small" initial={reduceMotion ? false : { opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.12, duration: 0.6 }}><span>02 / SCALE</span><strong>1k<em>+</em></strong><p>Daily API requests supported</p></div>
+            <motion.div className="pp-stat-main" initial={reduceMotion ? false : { opacity: 0, scale: 0.94, y: 18 }} whileInView={{ opacity: 1, scale: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}><span>01 / IMPACT</span><strong>30<em>%</em></strong><p>Improvement in resume extraction performance</p><i/></motion.div>
+            <motion.div className="pp-stat-small" initial={reduceMotion ? false : { opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.12, duration: 0.6 }}><span>02 / SCALE</span><strong>1k<em>+</em></strong><p>Daily API requests supported</p></motion.div>
             <motion.div className="pp-stat-small" initial={reduceMotion ? false : { opacity: 0, x: 18 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.24, duration: 0.6 }}><span>03 / APPROACH</span><strong>End-to-end</strong><p>From interface to infrastructure</p></motion.div>
           </div>
         </div>
         <motion.div className="pp-principles pp-reveal" variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.12 } } }} initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
-          <motion.article variants={{ hidden: { opacity: 0, y: 22 }, visible: { opacity: 1, y: 0 } }} transition={{ duration: 0.55 }}><span>01</span><Code2/><h3>Thoughtful interfaces</h3><p>Clear, accessible experiences that make complex workflows feel simple.</p></article>
-          <motion.article variants={{ hidden: { opacity: 0, y: 22 }, visible: { opacity: 1, y: 0 } }} transition={{ duration: 0.55 }}><span>02</span><Layers3/><h3>Reliable foundations</h3><p>Maintainable systems, sensible architecture and engineering with intent.</p></article>
+          <motion.article variants={{ hidden: { opacity: 0, y: 22 }, visible: { opacity: 1, y: 0 } }} transition={{ duration: 0.55 }}><span>01</span><Code2/><h3>Thoughtful interfaces</h3><p>Clear, accessible experiences that make complex workflows feel simple.</p></motion.article>
+          <motion.article variants={{ hidden: { opacity: 0, y: 22 }, visible: { opacity: 1, y: 0 } }} transition={{ duration: 0.55 }}><span>02</span><Layers3/><h3>Reliable foundations</h3><p>Maintainable systems, sensible architecture and engineering with intent.</p></motion.article>
           <motion.article variants={{ hidden: { opacity: 0, y: 22 }, visible: { opacity: 1, y: 0 } }} transition={{ duration: 0.55 }}><span>03</span><Cpu/><h3>Practical intelligence</h3><p>AI and automation applied where they solve real user problems.</p></motion.article>
         </motion.div>
       </div>
