@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
 import {
   ArrowDownRight, ArrowUpRight, Check, Code2, Cpu, ExternalLink,
   Github, Layers3, Linkedin, Mail, MapPin, Menu, Send, Sparkles, X, Zap
@@ -70,7 +71,8 @@ function SectionHeading({ index, eyebrow, title, accent, copy }: {
 }
 
 function ProjectCard({ project }: { project: typeof projects[number] }) {
-  return <a className={`pp-project-card ${project.featured ? 'is-featured' : ''}`} href={project.href} target="_blank" rel="noopener noreferrer">
+  const reduceMotion = useReducedMotion()
+  return <motion.a layout initial={reduceMotion ? false : { opacity: 0, y: 28, filter: 'blur(8px)' }} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }} whileHover={reduceMotion ? undefined : { y: -9, scale: 1.012, transition: { type: 'spring', stiffness: 280, damping: 22 } }} className={`pp-project-card ${project.featured ? 'is-featured' : ''}`} href={project.href} target="_blank" rel="noopener noreferrer">
     <div className="pp-project-art">
       <img src={project.image} alt={`${project.name} product artwork`} loading="lazy" />
       <span className="pp-project-index">{project.number} / 05</span>
@@ -82,7 +84,7 @@ function ProjectCard({ project }: { project: typeof projects[number] }) {
       <p>{project.description}</p>
       <div className="pp-tags">{project.stack.map(item => <span key={item}>{item}</span>)}</div>
     </div>
-  </a>
+  </motion.a>
 }
 
 function ContactForm() {
@@ -120,6 +122,7 @@ function ContactForm() {
 }
 
 export default function ProfessionalPortfolio() {
+  const reduceMotion = useReducedMotion()
   const [menuOpen, setMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
   const [projectFilter, setProjectFilter] = useState('All')
@@ -157,8 +160,8 @@ export default function ProfessionalPortfolio() {
 
   return <main className="professional-portfolio">
     <div className="pp-grain" aria-hidden="true" />
-    <div className="pp-scroll-progress" aria-hidden="true"><span /></div>
-    <header className="pp-header">
+    <div className="pp-scroll-progress" aria-hidden="true"><motion.span initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.2, ease: "easeOut" }} /></div>
+    <motion.header className="pp-header" initial={reduceMotion ? false : { y: -36, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}>
       <a className="pp-brand" href="#home" aria-label="Pallav Burnwal home"><span>PB</span><b>PALLAV<span>.</span></b></a>
       <nav className={menuOpen ? 'pp-nav is-open' : 'pp-nav'} aria-label="Main navigation">
         {navItems.map(([label, id]) => <a key={id} className={activeSection === id ? 'is-active' : ''} href={`#${id}`} onClick={() => setMenuOpen(false)}>{label}</a>)}
@@ -171,18 +174,18 @@ export default function ProfessionalPortfolio() {
 
     <section id="home" data-pp-section className="pp-hero">
       <div className="pp-hero-grid pp-container">
-        <div className="pp-hero-copy">
+        <motion.div className="pp-hero-copy" initial={reduceMotion ? false : "hidden"} animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.12, delayChildren: 0.18 } } }}>
           <Eyebrow>FULL-STACK DEVELOPER <i>·</i> AI ENGINEER <i>·</i> INDIA</Eyebrow>
           <div className="pp-availability"><span /> OPEN TO ENGINEERING OPPORTUNITIES <span className="pp-availability-line"/></div>
-          <h1>I build digital<br/>products with<br/><em>purpose.</em></h1>
-          <p className="pp-hero-lead">I’m Pallav — a full-stack developer and AI engineer turning complex ideas into thoughtful interfaces, reliable systems and useful products.</p>
+          <motion.h1 variants={{ hidden: { opacity: 0, y: 35, filter: "blur(10px)" }, visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1] } } }}>I build digital<br/>products with<br/><em>purpose.</em></motion.h1>
+          <motion.p className="pp-hero-lead" variants={{ hidden: { opacity: 0, y: 18 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6 } } }}>I’m Pallav — a full-stack developer and AI engineer turning complex ideas into thoughtful interfaces, reliable systems and useful products.</p>
           <div className="pp-hero-actions">
             <a className="pp-button pp-button-primary" href="#work">Explore my work <ArrowUpRight size={16}/></a>
             <a className="pp-text-link" href="#about">A little about me <ArrowDownRight size={16}/></a>
           </div>
           <div className="pp-hero-foot"><span><MapPin size={13}/> Based in India · Working globally</span><span className="pp-scroll-note">SCROLL TO EXPLORE <i/></span></div>
         </div>
-        <div className="pp-hero-visual">
+        <motion.div className="pp-hero-visual" initial={reduceMotion ? false : { opacity: 0, x: 48, scale: 0.96 }} animate={{ opacity: 1, x: 0, scale: 1 }} transition={{ duration: 1, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}>
           <div className="pp-photo-frame">
             <div className="pp-photo-top"><span>INDEPENDENT BUILDER</span><span>EST. 2026</span></div>
             <img src="/pallav_avatar.jpg" alt="Portrait of Pallav Burnwal" fetchPriority="high"/>
@@ -190,7 +193,7 @@ export default function ProfessionalPortfolio() {
             <div className="pp-photo-caption"><span>THE PERSON BEHIND THE PRODUCTS</span><strong>Pallav Burnwal</strong><small>Building at the intersection of code & curiosity.</small></div>
             <div className="pp-photo-corner">PB<span>®</span></div>
           </div>
-          <div className="pp-floating-note pp-note-top"><Sparkles size={15}/><span>Ideas → Products</span></div>
+          <motion.div className="pp-floating-note pp-note-top" animate={reduceMotion ? undefined : { y: [0, -9, 0], rotate: [0, -1.5, 0] }} transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}><Sparkles size={15}/><span>Ideas → Products</span></div>
           <div className="pp-floating-note pp-note-bottom"><span className="pp-live-dot"/> Available for collaboration</div>
           <div className="pp-visual-index">01 — 06 <i/></div>
         </div>
@@ -244,7 +247,7 @@ export default function ProfessionalPortfolio() {
     <section id="work" data-pp-section className="pp-section pp-work">
       <div className="pp-container">
         <div className="pp-work-heading"><SectionHeading index="03" eyebrow="SELECTED WORK · 2024—2026" title="Ideas made" accent="tangible." copy="A selection of products and experiments built around accessibility, developer experience, wellness and business workflows."/><a className="pp-inline-link" href="https://github.com/developerscoders" target="_blank" rel="noopener noreferrer">More on GitHub <ArrowUpRight size={14}/></a></div>
-        <div className="pp-filter-bar" role="group" aria-label="Filter projects">{filters.map(filter => <button key={filter} className={projectFilter === filter ? 'is-active' : ''} onClick={() => setProjectFilter(filter)}>{filter}<span>{filter === 'All' ? projects.length : projects.filter(p => p.group === filter).length}</span></button>)}</div>
+        <motion.div layout className="pp-filter-bar" role="group" aria-label="Filter projects">{filters.map(filter => <button key={filter} className={projectFilter === filter ? 'is-active' : ''} onClick={() => setProjectFilter(filter)}>{filter}<span>{filter === 'All' ? projects.length : projects.filter(p => p.group === filter).length}</span></button>)}</div>
         <div className="pp-project-grid">{visibleProjects.map(project => <ProjectCard key={project.name} project={project}/>)}</div>
       </div>
     </section>
@@ -254,7 +257,7 @@ export default function ProfessionalPortfolio() {
         <SectionHeading index="04" eyebrow="TOOLS, SYSTEMS & CRAFT" title="A versatile" accent="engineering toolkit." copy="I choose tools based on the problem, with a focus on building complete, maintainable products."/>
         <div className="pp-skills-layout pp-reveal">
           <div className="pp-skills-intro"><span>WHAT I WORK WITH</span><h3>From the first<br/>pixel to the<br/><em>production system.</em></h3><p>Comfortable moving across the stack, collaborating with product teams and learning whatever the problem requires.</p><div className="pp-skills-orbit"><div className="pp-orbit-ring pp-orbit-one"/><div className="pp-orbit-ring pp-orbit-two"/><div className="pp-orbit-core"><Code2 size={25}/></div><span className="pp-orbit-chip chip-a">JS</span><span className="pp-orbit-chip chip-b">AI</span><span className="pp-orbit-chip chip-c">API</span></div></div>
-          <div className="pp-skills-panel"><div className="pp-skill-tabs" role="tablist" aria-label="Technology categories">{(Object.keys(skillSets) as (keyof typeof skillSets)[]).map(tab => <button role="tab" aria-selected={skillTab === tab} className={skillTab === tab ? 'is-active' : ''} key={tab} onClick={() => setSkillTab(tab)}>{tab}</button>)}</div><div className="pp-skill-content" role="tabpanel"><div className="pp-skill-content-head"><span>CORE CAPABILITIES</span><span>0{(Object.keys(skillSets) as string[]).indexOf(skillTab) + 1} / 04</span></div><div className="pp-skill-pills">{skillSets[skillTab].map((skill, index) => <div key={skill} style={{ transitionDelay: `${index * 45}ms` }}><Check size={14}/>{skill}</div>)}</div><div className="pp-skill-foot"><span><Zap size={13}/> ALWAYS LEARNING</span><span>BUILT THROUGH PRACTICE</span></div></div></div>
+          <div className="pp-skills-panel"><div className="pp-skill-tabs" role="tablist" aria-label="Technology categories">{(Object.keys(skillSets) as (keyof typeof skillSets)[]).map(tab => <button role="tab" aria-selected={skillTab === tab} className={skillTab === tab ? 'is-active' : ''} key={tab} onClick={() => setSkillTab(tab)}>{tab}</button>)}</div><motion.div key={skillTab} className="pp-skill-content" role="tabpanel" initial={reduceMotion ? false : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}><div className="pp-skill-content-head"><span>CORE CAPABILITIES</span><span>0{(Object.keys(skillSets) as string[]).indexOf(skillTab) + 1} / 04</span></div><div className="pp-skill-pills">{skillSets[skillTab].map((skill, index) => <div key={skill} style={{ transitionDelay: `${index * 45}ms` }}><Check size={14}/>{skill}</div>)}</div><div className="pp-skill-foot"><span><Zap size={13}/> ALWAYS LEARNING</span><span>BUILT THROUGH PRACTICE</span></div></div></div>
         </div>
       </div>
     </section>
