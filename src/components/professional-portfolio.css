@@ -366,3 +366,53 @@ button{color:inherit}
  .pp-interlude-copy p{font-size:16px}.pp-interlude-index{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.pp-reveal{opacity:1;transform:none}}
+
+
+/* Interactive portfolio motion system inspired by 21st.dev patterns:
+   Scroll Stacking Cards, Parallax Floating, Tilt Card and Magnetic interactions.
+   Implemented with the project's existing Motion package; no duplicate motion runtime. */
+.pp-hero-visual{transform-style:preserve-3d;will-change:transform}
+.pp-tech-float{position:absolute;z-index:5;display:flex;align-items:center;gap:12px;padding:13px 16px;border:1px solid #91baff55;border-radius:7px;background:linear-gradient(135deg,#182b45ed,#0d1728e8);box-shadow:0 18px 48px #0007,inset 0 1px #ffffff18;backdrop-filter:blur(18px);color:#eaf2ff;font:700 10px 'DM Mono',monospace;letter-spacing:.14em;pointer-events:none;white-space:nowrap}
+.pp-tech-float span{color:#83b5ff;font-size:16px}
+.pp-tech-float-a{top:17%;left:-9%}
+.pp-tech-float-b{right:-7%;top:48%}
+.pp-tech-float-c{left:-6%;bottom:17%}
+.pp-photo-frame{transform:translateZ(0)}
+.pp-project-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:34px;align-items:start;padding:12px 0 100px;perspective:1400px}
+.pp-project-card{position:sticky;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);min-height:390px;overflow:hidden;isolation:isolate;transform-style:preserve-3d;transform-origin:50% 0;will-change:transform;box-shadow:0 24px 70px #0005}
+.pp-project-card::before{content:"";position:absolute;z-index:4;inset:0;pointer-events:none;opacity:0;background:radial-gradient(360px circle at var(--spot-x,50%) var(--spot-y,50%),#9bc3ff24,transparent 68%);transition:opacity .25s ease}
+.pp-project-card:hover::before{opacity:1}
+.pp-project-card.is-featured{grid-column:auto}
+.pp-project-art,.pp-project-card.is-featured .pp-project-art{min-height:390px;height:100%}
+.pp-project-info,.pp-project-card.is-featured .pp-project-info{display:flex;flex-direction:column;justify-content:center;padding:clamp(26px,4vw,58px)}
+.pp-project-art-inner{inset:-4% 0}
+.pp-project-card:nth-child(5n+2){background:linear-gradient(125deg,#101c2c,#132944)}
+.pp-project-card:nth-child(5n+3){background:linear-gradient(125deg,#101c2c,#17253b)}
+.pp-project-card:nth-child(5n+4){background:linear-gradient(125deg,#101c2c,#142b35)}
+.pp-project-card:nth-child(5n+5){background:linear-gradient(125deg,#101c2c,#24213b)}
+.pp-skills-orbit{animation:pp-orbit-drift 18s ease-in-out infinite}
+.pp-orbit-ring.pp-orbit-one{animation:pp-spin 28s linear infinite}
+.pp-orbit-ring.pp-orbit-two{animation:pp-spin 38s linear infinite reverse}
+.pp-orbit-chip.chip-d{top:50%;left:-9%;animation:pp-chip-float 5.8s ease-in-out infinite}
+.pp-orbit-chip.chip-e{top:4%;right:10%;animation:pp-chip-float 6.6s ease-in-out infinite reverse}
+@keyframes pp-orbit-drift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-12px,0)}}
+@keyframes pp-chip-float{0%,100%{translate:0 0}50%{translate:0 -9px}}
+.pp-button,.pp-header-cta,.pp-inline-link,.pp-social-links a{transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s,box-shadow .25s}
+.pp-button:hover,.pp-header-cta:hover{transform:translateY(-3px);box-shadow:0 12px 32px #477fd044}
+.pp-project-card:focus-visible,.pp-button:focus-visible,.pp-header a:focus-visible,.pp-nav a:focus-visible{outline:3px solid #8bbaff;outline-offset:4px}
+@media(max-width:760px){
+ .pp-tech-float{font-size:9px;padding:10px 12px}
+ .pp-tech-float-a{left:-3%;top:12%}.pp-tech-float-b{right:-2%;top:49%}.pp-tech-float-c{left:-2%;bottom:13%}
+ .pp-project-grid{gap:22px;padding-bottom:35px}
+ .pp-project-card,.pp-project-card.is-featured{position:relative;top:auto!important;display:flex;flex-direction:column;min-height:0}
+ .pp-project-art,.pp-project-card.is-featured .pp-project-art{height:clamp(220px,62vw,330px);min-height:220px}
+ .pp-project-info,.pp-project-card.is-featured .pp-project-info{padding:23px}
+ .pp-project-card::before{display:none}
+ .pp-skills-orbit{animation:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .pp-tech-float,.pp-skills-orbit,.pp-orbit-ring.pp-orbit-one,.pp-orbit-ring.pp-orbit-two,.pp-orbit-chip.chip-d,.pp-orbit-chip.chip-e{animation:none!important}
+ .pp-project-card{position:relative;top:auto!important;will-change:auto}
+ .pp-project-card::before{display:none}
+ .pp-button:hover,.pp-header-cta:hover{transform:none}
+}
