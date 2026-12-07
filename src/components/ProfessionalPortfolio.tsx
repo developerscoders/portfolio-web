@@ -100,13 +100,13 @@ function SectionHeading({ index, eyebrow, title, accent, copy }: {
   </motion.div>
 }
 
-function ProjectCard({ project }: { project: typeof projects[number] }) {
+function ProjectCard({ project, index }: { project: typeof projects[number]; index: number }) {
   const reduceMotion = useReducedMotion()
   const artRef = useRef<HTMLDivElement>(null)
   const { scrollYProgress: artProgress } = useScroll({ target: artRef, offset: ['start end', 'end start'] })
   const artY = useTransform(artProgress, [0, 1], [28, -28])
   const artScale = useTransform(artProgress, [0, 1], [1.12, 1.12])
-  return <motion.a layout initial={reduceMotion ? false : { opacity: 0, y: 28, filter: 'blur(8px)' }} whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }} whileHover={reduceMotion ? undefined : { y: -9, scale: 1.012, transition: { type: 'spring', stiffness: 280, damping: 22 } }} className={`pp-project-card ${project.featured ? 'is-featured' : ''}`} href={project.href} target="_blank" rel="noopener noreferrer">
+  return <motion.a layout initial={reduceMotion ? false : { opacity: 0, y: 64, rotateX: 5, filter: 'blur(8px)' }} whileInView={{ opacity: 1, y: 0, rotateX: 0, filter: 'blur(0px)' }} viewport={{ once: true, amount: 0.18 }} transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }} whileHover={reduceMotion ? undefined : { y: -7, scale: 1.008, transition: { type: 'spring', stiffness: 280, damping: 22 } }} style={{ top: `${112 + index * 14}px`, zIndex: 10 + index }} onPointerMove={event => { if (reduceMotion || event.pointerType !== 'mouse') return; const rect = event.currentTarget.getBoundingClientRect(); event.currentTarget.style.setProperty('--spot-x', `${event.clientX - rect.left}px`); event.currentTarget.style.setProperty('--spot-y', `${event.clientY - rect.top}px`); }} onPointerLeave={event => { event.currentTarget.style.setProperty('--spot-x', '50%'); event.currentTarget.style.setProperty('--spot-y', '50%'); }} className={`pp-project-card ${project.featured ? 'is-featured' : ''}`} href={project.href} target="_blank" rel="noopener noreferrer">
     <div className="pp-project-art" ref={artRef}>
       <motion.div className="pp-project-art-inner" style={{ y: artY, scale: artScale }}>
       <img src={project.image} alt={`${project.name} product artwork`} loading="lazy" />
@@ -179,8 +179,6 @@ export default function ProfessionalPortfolio() {
   const { scrollYProgress: interludeProgress } = useScroll({ target: interludeRef, offset: ['start start', 'end end'] })
   // Keep the chapter copy visible throughout the transition so no scroll position
   // produces an empty panel. The circle rises from below, then grows past the viewport.
-  const inversionScale = useTransform(interludeProgress, [0, 0.2, 0.7, 0.94], [0.12, 0.48, 8.8, 10])
-  const inversionY = useTransform(interludeProgress, [0, 0.24, 0.7], ['78vh', '18vh', '-1vh'])
   const interludeOpacity = useTransform(interludeProgress, [0, 0.05, 0.84, 0.96], [1, 1, 1, 0])
   const interludeY = useTransform(interludeProgress, [0, 0.1, 0.84, 0.96], [28, 0, 0, -28])
   const interludeColor = useTransform(interludeProgress, [0, 0.34, 0.5, 0.9], ['#eaf5f4', '#eaf5f4', '#071b20', '#071b20'])
@@ -254,7 +252,10 @@ export default function ProfessionalPortfolio() {
             <div className="pp-photo-caption"><span>THE PERSON BEHIND THE PRODUCTS</span><strong>Pallav Burnwal</strong><small>Building at the intersection of code & curiosity.</small></div>
             <div className="pp-photo-corner">PB<span>®</span></div>
           </div>
-          <motion.div className="pp-floating-note pp-note-top" animate={reduceMotion ? undefined : { y: [0, -9, 0], rotate: [0, -1.5, 0] }} transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}><Sparkles size={15}/><span>Ideas → Products</span></motion.div>
+          <motion.div className="pp-floating-note pp-note-top" animate={reduceMotion ? undefined : { y: [0, -12, 0], rotate: [0, -1.5, 0] }} transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}><Sparkles size={15}/><span>Ideas → Products</span></motion.div>
+          <motion.div className="pp-tech-float pp-tech-float-a" animate={reduceMotion ? undefined : { y: [0, -16, 0], x: [0, 5, 0], rotate: [0, 4, 0] }} transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}>REACT <span>↗</span></motion.div>
+          <motion.div className="pp-tech-float pp-tech-float-b" animate={reduceMotion ? undefined : { y: [0, 13, 0], x: [0, -6, 0], rotate: [0, -5, 0] }} transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut', delay: .5 }}>AI / ML <span>✳</span></motion.div>
+          <motion.div className="pp-tech-float pp-tech-float-c" animate={reduceMotion ? undefined : { y: [0, -10, 0], rotate: [0, 3, 0] }} transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut', delay: .9 }}>REAL-TIME <span>⌁</span></motion.div>
           <div className="pp-floating-note pp-note-bottom"><span className="pp-live-dot"/> Available for collaboration</div>
           <div className="pp-visual-index">01 — 06 <i/></div>
         </motion.div>
@@ -266,7 +267,6 @@ export default function ProfessionalPortfolio() {
       <div className="pp-interlude-sticky">
         <div className="pp-interlude-orbit pp-interlude-orbit-one" aria-hidden="true" />
         <div className="pp-interlude-orbit pp-interlude-orbit-two" aria-hidden="true" />
-        <motion.div className="pp-inversion-circle" style={{ x: "-50%", y: inversionY, scale: inversionScale }} aria-hidden="true" />
         <motion.div className="pp-interlude-copy" style={{ opacity: interludeOpacity, y: interludeY, color: interludeColor }}>
           <span>THE PROCESS · THE PURPOSE</span>
           <h2>Good ideas deserve<br/><em>great execution.</em></h2>
@@ -324,7 +324,7 @@ export default function ProfessionalPortfolio() {
       <div className="pp-container">
         <div className="pp-work-heading"><SectionHeading index="03" eyebrow="SELECTED WORK · 2024—2026" title="Ideas made" accent="tangible." copy="A selection of products and experiments built around accessibility, developer experience, wellness and business workflows."/><a className="pp-inline-link" href="https://github.com/developerscoders" target="_blank" rel="noopener noreferrer">More on GitHub <ArrowUpRight size={14}/></a></div>
         <div className="pp-filter-bar" role="group" aria-label="Filter projects">{filters.map(filter => <button key={filter} className={projectFilter === filter ? 'is-active' : ''} onClick={() => setProjectFilter(filter)}>{filter}<span>{filter === 'All' ? projects.length : projects.filter(p => p.group === filter).length}</span></button>)}</div>
-        <motion.div layout className="pp-project-grid">{visibleProjects.map(project => <ProjectCard key={project.name} project={project}/>)}</motion.div>
+        <motion.div layout className="pp-project-grid">{visibleProjects.map((project, index) => <ProjectCard key={project.name} project={project} index={index}/>)}</motion.div>
       </div>
     </motion.section>
 
@@ -332,7 +332,7 @@ export default function ProfessionalPortfolio() {
       <div className="pp-container">
         <SectionHeading index="04" eyebrow="TOOLS, SYSTEMS & CRAFT" title="A versatile" accent="engineering toolkit." copy="I choose tools based on the problem, with a focus on building complete, maintainable products."/>
         <div className="pp-skills-layout pp-reveal">
-          <div className="pp-skills-intro"><span>WHAT I WORK WITH</span><h3>From the first<br/>pixel to the<br/><em>production system.</em></h3><p>Comfortable moving across the stack, collaborating with product teams and learning whatever the problem requires.</p><div className="pp-skills-orbit"><div className="pp-orbit-ring pp-orbit-one"/><div className="pp-orbit-ring pp-orbit-two"/><div className="pp-orbit-core"><Code2 size={25}/></div><span className="pp-orbit-chip chip-a">JS</span><span className="pp-orbit-chip chip-b">AI</span><span className="pp-orbit-chip chip-c">API</span></div></div>
+          <div className="pp-skills-intro"><span>WHAT I WORK WITH</span><h3>From the first<br/>pixel to the<br/><em>production system.</em></h3><p>Comfortable moving across the stack, collaborating with product teams and learning whatever the problem requires.</p><div className="pp-skills-orbit"><div className="pp-orbit-ring pp-orbit-one"/><div className="pp-orbit-ring pp-orbit-two"/><div className="pp-orbit-core"><Code2 size={25}/></div><span className="pp-orbit-chip chip-a">JS</span><span className="pp-orbit-chip chip-b">AI</span><span className="pp-orbit-chip chip-c">API</span><span className="pp-orbit-chip chip-d">DB</span><span className="pp-orbit-chip chip-e">ML</span></div></div>
           <div className="pp-skills-panel">
             <div className="pp-skill-tabs" role="tablist" aria-label="Technology categories">
               {(Object.keys(skillSets) as (keyof typeof skillSets)[]).map(tab => (
