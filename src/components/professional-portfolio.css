@@ -416,3 +416,36 @@ button{color:inherit}
  .pp-project-card::before{display:none}
  .pp-button:hover,.pp-header-cta:hover{transform:none}
 }
+
+
+/* Interactive project rail: true horizontal drag/swipe carousel with snap points.
+   This replaces the previous vertical sticky stack that could cover neighbouring cards. */
+.pp-project-carousel{position:relative;margin-top:34px}
+.pp-carousel-controls{display:flex;align-items:center;justify-content:space-between;margin:0 0 18px;color:#a9bbd5;font:10px 'DM Mono',monospace;letter-spacing:.15em}
+.pp-carousel-controls>span{display:flex;align-items:center;gap:12px}
+.pp-carousel-controls>span i{display:inline-block;width:38px;height:1px;background:#78aaff}
+.pp-carousel-controls>div{display:flex;gap:9px}
+.pp-carousel-controls button{width:44px;height:44px;display:grid;place-items:center;border:1px solid #8eaddb55;border-radius:50%;background:#101d30;color:#eaf2ff;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.pp-carousel-controls button:hover:not(:disabled){background:#1c3554;border-color:#8bbaff;transform:translateY(-2px)}
+.pp-carousel-controls button:disabled{opacity:.32;cursor:not-allowed}
+.pp-project-track{display:flex;gap:22px;overflow-x:auto;overflow-y:hidden;padding:8px 3px 30px;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y;user-select:none}
+.pp-project-track::-webkit-scrollbar{display:none}
+.pp-project-track.is-dragging{cursor:grabbing;scroll-behavior:auto;scroll-snap-type:none}
+.pp-project-track .pp-project-card,.pp-project-track .pp-project-card.is-featured{position:relative!important;top:auto!important;left:auto!important;flex:0 0 min(900px,82vw);width:min(900px,82vw);min-height:420px;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);scroll-snap-align:start;scroll-snap-stop:always;transform:none!important;opacity:1;filter:none;transition:border-color .25s,box-shadow .25s}
+.pp-project-track .pp-project-card:hover{box-shadow:0 32px 85px #0008;border-color:#83b5ff66}
+.pp-project-track .pp-project-art,.pp-project-track .pp-project-card.is-featured .pp-project-art{height:100%;min-height:420px}
+.pp-project-track .pp-project-art-inner{inset:0}
+.pp-project-track .pp-project-info{min-width:0}
+.pp-carousel-progress{height:2px;background:#8aa8d522;overflow:hidden;border-radius:2px}
+.pp-carousel-progress span{display:block;height:100%;background:linear-gradient(90deg,#77a9ff,#73ded8);transition:width .2s}
+@media(max-width:760px){
+ .pp-carousel-controls{font-size:8px}.pp-carousel-controls button{width:38px;height:38px}
+ .pp-project-track{gap:14px;padding-bottom:22px}
+ .pp-project-track .pp-project-card,.pp-project-track .pp-project-card.is-featured{flex:0 0 min(88vw,520px);width:min(88vw,520px);display:flex;flex-direction:column;min-height:0}
+ .pp-project-track .pp-project-art,.pp-project-track .pp-project-card.is-featured .pp-project-art{height:clamp(220px,62vw,330px);min-height:220px}
+ .pp-project-track .pp-project-info{padding:22px}
+}
+@media(prefers-reduced-motion:reduce){
+ .pp-project-track{scroll-behavior:auto;scroll-snap-type:x proximity}
+ .pp-carousel-controls button{transition:none}
+}
