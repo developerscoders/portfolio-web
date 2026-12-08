@@ -143,7 +143,7 @@ function ProjectCarousel({ items }: { items: typeof projects }) {
     const card = track.querySelector<HTMLElement>('.pp-project-card')
     track.scrollBy({ left: direction * (card?.getBoundingClientRect().width ?? track.clientWidth * .82) + direction * 24, behavior: 'smooth' })
   }
-  useEffect(() => { syncControls() }, [items.length])
+  useEffect(() => { if (trackRef.current) trackRef.current.scrollLeft = 0; syncControls() }, [items])
 
   return <div className="pp-project-carousel">
     <div className="pp-carousel-controls">
@@ -189,7 +189,7 @@ function ProjectCarousel({ items }: { items: typeof projects }) {
     >
       {items.map((project, index) => <ProjectCard key={project.name} project={project} index={index}/>)}
     </div>
-    <div className="pp-carousel-progress" aria-hidden="true"><span style={{ width: `${Math.max(8, (trackRef.current ? trackRef.current.clientWidth / trackRef.current.scrollWidth : .2) * 100)}%`, transform: `translateX(${progress * 100}%)` }}/></div>
+    <div className="pp-carousel-progress" aria-hidden="true"><span style={{ width: `${8 + progress * 92}%` }}/></div>
   </div>
 }
 
@@ -297,10 +297,14 @@ export default function ProfessionalPortfolio() {
         const y = (event.clientY - rect.top) / rect.height - 0.5
         event.currentTarget.style.setProperty('--pp-parallax-x', `${x * -12}px`)
         event.currentTarget.style.setProperty('--pp-parallax-y', `${y * -10}px`)
+        event.currentTarget.style.setProperty('--pp-tilt-x', `${x * 5}deg`)
+        event.currentTarget.style.setProperty('--pp-tilt-y', `${y * -4}deg`)
       }}
       onPointerLeave={event => {
         event.currentTarget.style.setProperty('--pp-parallax-x', '0px')
         event.currentTarget.style.setProperty('--pp-parallax-y', '0px')
+        event.currentTarget.style.setProperty('--pp-tilt-x', '0deg')
+        event.currentTarget.style.setProperty('--pp-tilt-y', '0deg')
       }}>
       <div className="pp-hero-grid pp-container">
         <motion.div className="pp-hero-copy" style={{ y: heroCopyY, opacity: heroCopyOpacity }} initial={reduceMotion ? false : "hidden"} animate="visible" variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.12, delayChildren: 0.18 } } }}>
