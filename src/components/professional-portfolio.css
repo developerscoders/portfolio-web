@@ -449,3 +449,10 @@ button{color:inherit}
  .pp-project-track{scroll-behavior:auto;scroll-snap-type:x proximity}
  .pp-carousel-controls button{transition:none}
 }
+
+/* Cursor tilt is applied to the portrait media layer, independently of Motion's layout transform. */
+.pp-photo-frame{perspective:1200px}
+.pp-photo-frame>img{transform:rotateX(var(--pp-tilt-y,0deg)) rotateY(var(--pp-tilt-x,0deg)) scale(1.025);transition:transform .22s ease-out;transform-origin:center}
+.pp-carousel-progress{position:relative}
+.pp-carousel-progress span{width:20%;transform-origin:left center}
+@media(prefers-reduced-motion:reduce){.pp-photo-frame>img{transform:none;transition:none}}
