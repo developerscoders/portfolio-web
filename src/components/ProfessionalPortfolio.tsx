@@ -128,12 +128,14 @@ function ProjectCarousel({ items }: { items: typeof projects }) {
   const dragState = useRef({ active: false, startX: 0, startScroll: 0, moved: false })
   const [canGoBack, setCanGoBack] = useState(false)
   const [canGoForward, setCanGoForward] = useState(true)
+  const [progress, setProgress] = useState(0)
 
   const syncControls = () => {
     const track = trackRef.current
     if (!track) return
     setCanGoBack(track.scrollLeft > 4)
     setCanGoForward(track.scrollLeft + track.clientWidth < track.scrollWidth - 4)
+    setProgress(track.scrollWidth > track.clientWidth ? track.scrollLeft / (track.scrollWidth - track.clientWidth) : 1)
   }
   const move = (direction: -1 | 1) => {
     const track = trackRef.current
@@ -187,7 +189,7 @@ function ProjectCarousel({ items }: { items: typeof projects }) {
     >
       {items.map((project, index) => <ProjectCard key={project.name} project={project} index={index}/>)}
     </div>
-    <div className="pp-carousel-progress" aria-hidden="true"><span style={{ width: trackRef.current ? `${Math.max(8, (trackRef.current.clientWidth / trackRef.current.scrollWidth) * 100)}%` : '20%' }}/></div>
+    <div className="pp-carousel-progress" aria-hidden="true"><span style={{ width: `${Math.max(8, (trackRef.current ? trackRef.current.clientWidth / trackRef.current.scrollWidth : .2) * 100)}%`, transform: `translateX(${progress * 100}%)` }}/></div>
   </div>
 }
 
