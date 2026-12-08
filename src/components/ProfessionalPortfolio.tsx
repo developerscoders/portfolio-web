@@ -125,7 +125,7 @@ function ProjectCard({ project, index }: { project: typeof projects[number]; ind
 
 function ProjectCarousel({ items }: { items: typeof projects }) {
   const trackRef = useRef<HTMLDivElement>(null)
-  const dragState = useRef({ active: false, startX: 0, startScroll: 0, moved: false })
+  const dragState = useRef<{ active: boolean; startX: number; startScroll: number; moved: boolean; captureTarget: HTMLElement | null }>({ active: false, startX: 0, startScroll: 0, moved: false, captureTarget: null })
   const [canGoBack, setCanGoBack] = useState(false)
   const [canGoForward, setCanGoForward] = useState(true)
   const [progress, setProgress] = useState(0)
@@ -161,9 +161,10 @@ function ProjectCarousel({ items }: { items: typeof projects }) {
         if (event.pointerType !== 'mouse' || event.button !== 0) return
         const track = trackRef.current
         if (!track) return
-        dragState.current = { active: true, startX: event.clientX, startScroll: track.scrollLeft, moved: false }
+        const captureTarget = (event.target as HTMLElement).closest('a') as HTMLElement | null
+        dragState.current = { active: true, startX: event.clientX, startScroll: track.scrollLeft, moved: false, captureTarget }
         track.classList.add('is-dragging')
-        track.setPointerCapture(event.pointerId)
+        ;(captureTarget ?? track).setPointerCapture(event.pointerId)
       }}
       onPointerMove={event => {
         const track = trackRef.current
@@ -176,7 +177,9 @@ function ProjectCarousel({ items }: { items: typeof projects }) {
         const track = trackRef.current
         dragState.current.active = false
         track?.classList.remove('is-dragging')
-        if (track?.hasPointerCapture(event.pointerId)) track.releasePointerCapture(event.pointerId)
+        const captureTarget = dragState.current.captureTarget ?? track
+        if (captureTarget?.hasPointerCapture(event.pointerId)) captureTarget.releasePointerCapture(event.pointerId)
+        dragState.current.captureTarget = null
       }}
       onPointerCancel={() => { dragState.current.active = false; trackRef.current?.classList.remove('is-dragging') }}
       onClickCapture={event => {
