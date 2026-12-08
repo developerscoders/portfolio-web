@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } 
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring, useTransform } from 'motion/react'
 import {
   ArrowDownRight, ArrowUpRight, Check, Code2, Cpu, ExternalLink,
-  Github, Layers3, Linkedin, Mail, MapPin, Menu, Send, Sparkles, X, Zap
+  Github, Layers3, Linkedin, Mail, MapPin, Menu, Send, Sparkles, X, Zap, ChevronLeft, ChevronRight
 } from 'lucide-react'
 import './professional-portfolio.css'
 
@@ -121,6 +121,74 @@ function ProjectCard({ project, index }: { project: typeof projects[number]; ind
       <div className="pp-tags">{project.stack.map(item => <span key={item}>{item}</span>)}</div>
     </div>
   </motion.a>
+}
+
+function ProjectCarousel({ items }: { items: typeof projects }) {
+  const trackRef = useRef<HTMLDivElement>(null)
+  const dragState = useRef({ active: false, startX: 0, startScroll: 0, moved: false })
+  const [canGoBack, setCanGoBack] = useState(false)
+  const [canGoForward, setCanGoForward] = useState(true)
+
+  const syncControls = () => {
+    const track = trackRef.current
+    if (!track) return
+    setCanGoBack(track.scrollLeft > 4)
+    setCanGoForward(track.scrollLeft + track.clientWidth < track.scrollWidth - 4)
+  }
+  const move = (direction: -1 | 1) => {
+    const track = trackRef.current
+    if (!track) return
+    const card = track.querySelector<HTMLElement>('.pp-project-card')
+    track.scrollBy({ left: direction * (card?.getBoundingClientRect().width ?? track.clientWidth * .82) + direction * 24, behavior: 'smooth' })
+  }
+  useEffect(() => { syncControls() }, [items.length])
+
+  return <div className="pp-project-carousel">
+    <div className="pp-carousel-controls">
+      <span>DRAG OR SWIPE TO EXPLORE <i /></span>
+      <div>
+        <button type="button" aria-label="Previous projects" disabled={!canGoBack} onClick={() => move(-1)}><ChevronLeft size={18}/></button>
+        <button type="button" aria-label="Next projects" disabled={!canGoForward} onClick={() => move(1)}><ChevronRight size={18}/></button>
+      </div>
+    </div>
+    <div
+      className={dragState.current.active ? 'pp-project-track is-dragging' : 'pp-project-track'}
+      ref={trackRef}
+      onScroll={syncControls}
+      onPointerDown={event => {
+        if (event.pointerType !== 'mouse' || event.button !== 0) return
+        const track = trackRef.current
+        if (!track) return
+        dragState.current = { active: true, startX: event.clientX, startScroll: track.scrollLeft, moved: false }
+        track.classList.add('is-dragging')
+        track.setPointerCapture(event.pointerId)
+      }}
+      onPointerMove={event => {
+        const track = trackRef.current
+        if (!track || !dragState.current.active) return
+        const delta = event.clientX - dragState.current.startX
+        if (Math.abs(delta) > 5) dragState.current.moved = true
+        track.scrollLeft = dragState.current.startScroll - delta
+      }}
+      onPointerUp={event => {
+        const track = trackRef.current
+        dragState.current.active = false
+        track?.classList.remove('is-dragging')
+        if (track?.hasPointerCapture(event.pointerId)) track.releasePointerCapture(event.pointerId)
+      }}
+      onPointerCancel={() => { dragState.current.active = false; trackRef.current?.classList.remove('is-dragging') }}
+      onClickCapture={event => {
+        if (dragState.current.moved) {
+          event.preventDefault()
+          event.stopPropagation()
+          dragState.current.moved = false
+        }
+      }}
+    >
+      {items.map((project, index) => <ProjectCard key={project.name} project={project} index={index}/>)}
+    </div>
+    <div className="pp-carousel-progress" aria-hidden="true"><span style={{ width: trackRef.current ? `${Math.max(8, (trackRef.current.clientWidth / trackRef.current.scrollWidth) * 100)}%` : '20%' }}/></div>
+  </div>
 }
 
 function ContactForm() {
@@ -324,7 +392,7 @@ export default function ProfessionalPortfolio() {
       <div className="pp-container">
         <div className="pp-work-heading"><SectionHeading index="03" eyebrow="SELECTED WORK · 2024—2026" title="Ideas made" accent="tangible." copy="A selection of products and experiments built around accessibility, developer experience, wellness and business workflows."/><a className="pp-inline-link" href="https://github.com/developerscoders" target="_blank" rel="noopener noreferrer">More on GitHub <ArrowUpRight size={14}/></a></div>
         <div className="pp-filter-bar" role="group" aria-label="Filter projects">{filters.map(filter => <button key={filter} className={projectFilter === filter ? 'is-active' : ''} onClick={() => setProjectFilter(filter)}>{filter}<span>{filter === 'All' ? projects.length : projects.filter(p => p.group === filter).length}</span></button>)}</div>
-        <motion.div layout className="pp-project-grid">{visibleProjects.map((project, index) => <ProjectCard key={project.name} project={project} index={index}/>)}</motion.div>
+        <ProjectCarousel items={visibleProjects} />
       </div>
     </motion.section>
 
