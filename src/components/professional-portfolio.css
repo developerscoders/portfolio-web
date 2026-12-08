@@ -431,7 +431,7 @@ button{color:inherit}
 .pp-project-track{display:flex;gap:22px;overflow-x:auto;overflow-y:hidden;padding:8px 3px 30px;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y;user-select:none}
 .pp-project-track::-webkit-scrollbar{display:none}
 .pp-project-track.is-dragging{cursor:grabbing;scroll-behavior:auto;scroll-snap-type:none}
-.pp-project-track .pp-project-card,.pp-project-track .pp-project-card.is-featured{position:relative!important;top:auto!important;left:auto!important;flex:0 0 min(900px,82vw);width:min(900px,82vw);min-height:420px;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);scroll-snap-align:start;scroll-snap-stop:always;transform:none!important;opacity:1;filter:none;transition:border-color .25s,box-shadow .25s}
+.pp-project-track .pp-project-card,.pp-project-track .pp-project-card.is-featured{position:relative!important;top:auto!important;left:auto!important;flex:0 0 min(900px,82vw);width:min(900px,82vw);min-height:420px;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);scroll-snap-align:start;scroll-snap-stop:always;opacity:1;filter:none;transition:border-color .25s,box-shadow .25s}
 .pp-project-track .pp-project-card:hover{box-shadow:0 32px 85px #0008;border-color:#83b5ff66}
 .pp-project-track .pp-project-art,.pp-project-track .pp-project-card.is-featured .pp-project-art{height:100%;min-height:420px}
 .pp-project-track .pp-project-art-inner{inset:0}
